@@ -81,9 +81,9 @@ export const Prologue_Question: React.FC = () => {
       opticalStage={{ contentWidth: 1620, contentHeight: 530, targetFill: 0.96, maxScale: 1.18 }}
       takeaway={
         <SmartBadge
-          text={isP2 ? 'ONE ATOMIC DATABASE CHECKPOINT' : 'ROOM 402 • JUN 12–14'}
-          tone={isP2 ? 'success' : 'cyan'}
-          icon={isP2 ? 'lock' : undefined}
+          text={isP2 ? 'CHECKING AVAILABILITY ≠ RESERVING SAFELY' : '2 GUESTS • 1 LAST ROOM (JUN 12–14)'}
+          tone={isP2 ? 'pending' : 'cyan'}
+          icon={isP2 ? 'clock' : undefined}
           fontSize={28}
         />
       }
@@ -104,8 +104,8 @@ export const Prologue_Question: React.FC = () => {
         hairColor="#78350F"
         device="phone"
         scale={enterScale}
-        state={aliceWon ? 'success' : doubleBooked ? 'error' : 'active'}
-        opacity={p1AliceBob}
+        state={aliceWon ? 'success' : doubleBooked ? 'error' : p1SameMs > 0.2 || p1AliceBob > 0.2 ? 'active' : 'idle'}
+        opacity={1}
         badge={
           aliceWon
             ? { text: 'BOOKED', tone: 'success', icon: 'check' }
@@ -122,8 +122,8 @@ export const Prologue_Question: React.FC = () => {
         hairColor="#1E293B"
         device="laptop"
         scale={enterScale}
-        state={aliceWon || doubleBooked ? 'error' : 'active'}
-        opacity={p1AliceBob}
+        state={aliceWon || doubleBooked ? 'error' : p1SameMs > 0.2 || p1AliceBob > 0.2 ? 'active' : 'idle'}
+        opacity={1}
         badge={
           aliceWon
             ? { text: 'SOLD OUT', tone: 'danger', icon: 'cross' }
@@ -140,8 +140,8 @@ export const Prologue_Question: React.FC = () => {
           roomLabel="ROOM 402"
           statusText={doubleBooked ? '2× BOOKED!' : p1SameMs > 0.3 ? 'JUN 12–14' : '1 LEFT'}
           statusTone={doubleBooked ? 'danger' : p1SameMs > 0.3 ? 'pending' : 'cyan'}
-          opacity={Math.max(0.95, p1Room)}
-          state={doubleBooked ? 'error' : 'active'}
+          opacity={1}
+          state={doubleBooked ? 'error' : p1SameMs > 0.2 ? 'active' : 'idle'}
         />
       )}
 
@@ -189,8 +189,8 @@ export const Prologue_Question: React.FC = () => {
         bounds={roomBounds}
         roomNumber="402"
         label="Room 402"
-        opacity={Math.max(0.95, p1Room)}
-        state={doubleBooked ? 'error' : aliceWon ? 'success' : 'active'}
+        opacity={1}
+        state={doubleBooked ? 'error' : aliceWon ? 'success' : p1Room > 0.2 ? 'active' : 'idle'}
         badge={
           doubleBooked
             ? { text: '2× BOOKINGS?', tone: 'danger', icon: 'warn' }

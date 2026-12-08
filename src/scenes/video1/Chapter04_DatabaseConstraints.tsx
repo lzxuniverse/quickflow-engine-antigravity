@@ -35,6 +35,7 @@ export const Chapter04_DatabaseConstraints: React.FC = () => {
   const isC4 = clipIndex === 3;
 
   const c1Forgets = isC1 ? progressFromCueV1(localFrame, clips[0], 'forgets_lock', 12) : 1;
+  const c1Guardrail = isC1 ? progressFromCueV1(localFrame, clips[0], 'guardrail', 14) : 1;
   const c1Refuses = isC1 ? progressFromCueV1(localFrame, clips[0], 'engine_refuses', 14) : 1;
 
   const c2Unique = isC2 ? progressFromCueV1(localFrame, clips[1], 'unique_trap', 12) : 0;
@@ -97,7 +98,7 @@ export const Chapter04_DatabaseConstraints: React.FC = () => {
             label="Buggy Service"
             sublabel="Forgot Lock"
             accent={TOKENS.pending}
-            state="waiting"
+            state={c1Forgets > 0.2 ? 'waiting' : 'idle'}
             badge={{ text: 'NO APP LOCK', tone: 'pending', icon: 'warn' }}
           />
           <Padlock25D
@@ -105,7 +106,7 @@ export const Chapter04_DatabaseConstraints: React.FC = () => {
             bounds={shieldBounds}
             label="DB Guardrail"
             locked={true}
-            state={c1Refuses > 0.3 ? 'error' : 'locked'}
+            state={c1Refuses > 0.3 ? 'error' : c1Guardrail > 0.2 ? 'locked' : 'idle'}
           />
           <DatabaseCylinder25D
             id="c4-db"
@@ -113,7 +114,7 @@ export const Chapter04_DatabaseConstraints: React.FC = () => {
             label="Bookings DB"
             colorScheme={c1Refuses > 0.3 ? 'coral' : 'blue'}
             overlayIcon={c1Refuses > 0.3 ? 'cross' : 'lock'}
-            state={c1Refuses > 0.3 ? 'error' : 'active'}
+            state={c1Refuses > 0.3 ? 'error' : c1Guardrail > 0.2 ? 'active' : 'idle'}
             badge={c1Refuses > 0.3 ? { text: 'WRITE REFUSED', tone: 'danger', icon: 'cross' } : undefined}
           />
           <HotelRoom25D
@@ -121,8 +122,8 @@ export const Chapter04_DatabaseConstraints: React.FC = () => {
             bounds={roomBounds}
             roomNumber="402"
             label="Room 402"
-            state="success"
-            badge={{ text: 'PROTECTED', tone: 'success', icon: 'lock' }}
+            state={c1Refuses > 0.3 ? 'success' : 'idle'}
+            badge={c1Refuses > 0.3 ? { text: 'PROTECTED', tone: 'success', icon: 'lock' } : { text: '1 ROOM', tone: 'neutral' }}
           />
           <SmartConnector
             id="c4-srv-guard"

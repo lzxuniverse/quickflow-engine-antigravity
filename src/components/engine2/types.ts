@@ -27,9 +27,9 @@ export function getAnchorPort(bounds: Rect, side: PortSide, offsetRatio = 0): Po
     case 'bottom':
       return { x: bounds.x + bounds.width * (0.5 + clamped), y: bounds.y + bounds.height, side };
     case 'left':
-      return { x: bounds.x, y: bounds.y + bounds.height * (0.42 + clamped), side };
+      return { x: bounds.x, y: bounds.y + Math.round(bounds.height * 0.42) + 7 + bounds.height * clamped, side };
     case 'right':
-      return { x: bounds.x + bounds.width, y: bounds.y + bounds.height * (0.42 + clamped), side };
+      return { x: bounds.x + bounds.width, y: bounds.y + Math.round(bounds.height * 0.42) + 7 + bounds.height * clamped, side };
   }
 }
 

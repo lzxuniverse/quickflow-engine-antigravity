@@ -477,8 +477,8 @@ export const SmartConnector: React.FC<SmartConnectorProps> = ({
   const tone = LABEL_TONES[labelTone];
 
   const isReady = revealProgress >= 0.95;
-  // Continuous live flow: every revealed active connector (unless blocked/X) keeps animating
-  const continuousT = (frame % 42) / 42;
+  // Continuous live flow at calm, readable speed (~2.8s per cycle)
+  const continuousT = (frame % 84) / 84;
   const showPacket = isReady && !showMismatchX;
   const rawPktT = typeof packetProgress === 'number' ? packetProgress : continuousT;
   const pktT = reversePacket ? 1 - rawPktT : rawPktT;
@@ -555,7 +555,7 @@ export const SmartConnector: React.FC<SmartConnectorProps> = ({
           strokeWidth={Math.max(2, strokeWidth * 0.55)}
           strokeLinecap="round"
           strokeDasharray="10 26"
-          strokeDashoffset={reversePacket ? frame * 1.6 : -frame * 1.6}
+          strokeDashoffset={reversePacket ? frame * 0.85 : -frame * 0.85}
           opacity={0.42}
         />
       )}

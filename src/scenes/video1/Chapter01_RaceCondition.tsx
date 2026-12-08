@@ -116,7 +116,7 @@ export const Chapter01_RaceCondition: React.FC = () => {
         label="Alice"
         shirtColor="#0EA5E9"
         device="phone"
-        state={isDoubleBooking ? 'error' : 'active'}
+        state={isDoubleBooking ? 'error' : c1Checks > 0.2 ? 'active' : 'idle'}
       />
       <HumanCharacter25D
         id="c1-bob"
@@ -124,7 +124,7 @@ export const Chapter01_RaceCondition: React.FC = () => {
         label="Bob"
         shirtColor="#7C3AED"
         device="laptop"
-        state={isDoubleBooking ? 'error' : 'active'}
+        state={isDoubleBooking ? 'error' : c1Checks > 0.2 ? 'active' : 'idle'}
       />
 
       {/* Web Server A & B */}
@@ -166,7 +166,7 @@ export const Chapter01_RaceCondition: React.FC = () => {
         label="Bookings DB"
         colorScheme={isDoubleBooking ? 'coral' : 'blue'}
         overlayIcon={isDoubleBooking ? 'cross' : 'none'}
-        state={isDoubleBooking ? 'error' : 'active'}
+        state={isDoubleBooking ? 'error' : c1Checks > 0.2 ? 'active' : 'idle'}
         badge={
           isDoubleBooking
             ? { text: '2 ROWS SAVED', tone: 'danger', icon: 'warn' }
@@ -180,8 +180,8 @@ export const Chapter01_RaceCondition: React.FC = () => {
         bounds={roomBounds}
         roomNumber="402"
         label="Room 402"
-        state={isDoubleBooking ? 'error' : 'idle'}
-        opacity={isDoubleBooking ? 1 : 0.72}
+        state={isDoubleBooking ? 'error' : c1Checks > 0.2 ? 'active' : 'idle'}
+        opacity={isDoubleBooking || c1Checks > 0.2 ? 1 : 0.72}
         badge={
           isDoubleBooking
             ? { text: 'DOUBLE BOOKED', tone: 'danger', icon: 'warn' }
@@ -270,7 +270,7 @@ export const Chapter01_RaceCondition: React.FC = () => {
         from={getAnchorPort(dbBounds, 'right')}
         to={getAnchorPort(roomBounds, 'left')}
         obstacles={obstacles}
-        revealProgress={c3TwoRows}
+        revealProgress={isC3 ? c3TwoRows : 0}
         packetProgress={pktDbRoom}
         color={TOKENS.danger}
       />

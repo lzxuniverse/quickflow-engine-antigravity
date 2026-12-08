@@ -61,7 +61,7 @@ const ObjectShell: React.FC<
   const plinthCenterY = Math.round(bounds.height * 0.42);
   const plinthRx = Math.round(bounds.width * 0.5);
   const plinthRy = Math.min(25, Math.max(18, Math.round(bounds.height * 0.088)));
-  const plinthDepth = 10;
+  const plinthDepth = 14;
   const plinthBottomY = plinthCenterY + plinthRy + plinthDepth;
   const iconMaxH = plinthCenterY + 14;
   const iconScale = Math.min(1.0, Math.max(0.64, (iconMaxH - 6) / 168));
@@ -186,7 +186,7 @@ const ObjectShell: React.FC<
           position: 'absolute',
           left: 4,
           right: 4,
-          top: plinthBottomY + 8,
+          top: plinthBottomY + 4,
           zIndex: 3,
           textAlign: 'center',
           display: 'flex',
