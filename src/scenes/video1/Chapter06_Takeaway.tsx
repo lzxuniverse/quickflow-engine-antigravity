@@ -98,7 +98,7 @@ export const Chapter06_Takeaway: React.FC = () => {
             bounds={l1Bounds}
             label="1. Idempotency"
             accent={TOKENS.request}
-            state={c1L1 >= 0.95 ? 'active' : 'idle'}
+            state={c1L1 >= 0.2 ? 'active' : 'idle'}
             badge={{ text: 'NO DUPLICATES', tone: 'cyan', icon: 'check' }}
           />
           <RedisVault25D
@@ -125,7 +125,7 @@ export const Chapter06_Takeaway: React.FC = () => {
             bounds={roomBounds}
             roomNumber="402"
             label="Room 402"
-            state="success"
+            state={c1L3 >= 0.95 ? 'success' : 'idle'}
             badge={{ text: '1 WINNER ONLY', tone: 'success', icon: 'check' }}
           />
           <SmartConnector
@@ -210,7 +210,7 @@ export const Chapter06_Takeaway: React.FC = () => {
             id="c6-ux-pay"
             bounds={uxPayBounds}
             label="Payment Gate"
-            state="success"
+            state={c3Before >= 0.85 ? 'success' : c3Countdown >= 0.85 ? 'waiting' : 'idle'}
             badge={{ text: 'VERIFY FIRST', tone: 'cyan', icon: 'lock' }}
           />
           <DatabaseCylinder25D
@@ -219,7 +219,7 @@ export const Chapter06_Takeaway: React.FC = () => {
             label="Bookings DB"
             colorScheme="emerald"
             overlayIcon="check"
-            state="success"
+            state={c3Before >= 0.85 ? 'success' : 'idle'}
             badge={{ text: 'CONFIRMED', tone: 'success', icon: 'check' }}
           />
           <SmartConnector

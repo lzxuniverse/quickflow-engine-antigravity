@@ -33,6 +33,7 @@ export const Chapter03_OptimisticConcurrency: React.FC = () => {
   const isC3 = clipIndex === 2;
   const isC4 = clipIndex === 3;
 
+  const c1Reads = isC1 ? interpolate(localFrame, [24, 38], [0, 1], clamp01) : 1;
   const c1Opt = isC1 ? progressFromCueV1(localFrame, clips[0], 'optimistic', 12) : 1;
   const c1Ver1 = isC1 ? progressFromCueV1(localFrame, clips[0], 'version_one', 14) : 1;
 
@@ -45,7 +46,7 @@ export const Chapter03_OptimisticConcurrency: React.FC = () => {
   const c4Abort = isC4 ? progressFromCueV1(localFrame, clips[3], 'aborts_bob', 14) : 0;
 
   const dbVersion = c2AliceWins >= 0.95 ? 2 : 1;
-  const pktOpt = isC1 ? cuePacketProgressV1(localFrame, clips[0], 'optimistic', 12, 32) : undefined;
+  const pktOpt = isC1 ? (c1Reads >= 0.95 ? 0 : undefined) : undefined;
   const pktVer1 = isC1 ? cuePacketProgressV1(localFrame, clips[0], 'version_one', 14, 32) : undefined;
   const pktAlice = isC2 ? cuePacketProgressV1(localFrame, clips[1], 'alice_first', 14, 32) : undefined;
 
@@ -122,7 +123,7 @@ export const Chapter03_OptimisticConcurrency: React.FC = () => {
         label="Server A"
         sublabel="Read v1"
         accent={c2AliceWins > 0.3 ? TOKENS.success : TOKENS.request}
-        state={c2AliceWins > 0.3 ? 'success' : 'active'}
+        state={c2AliceWins > 0.3 ? 'success' : c1Reads >= 0.85 ? 'active' : 'idle'}
         badge={c2AliceWins > 0.3 ? { text: 'v1 → v2 OK', tone: 'success', icon: 'check' } : undefined}
       />
       <ServerRack25D
@@ -130,8 +131,8 @@ export const Chapter03_OptimisticConcurrency: React.FC = () => {
         bounds={srvBBounds}
         label="Server B"
         sublabel="Read v1"
-        accent={c2ZeroRows > 0.3 ? TOKENS.danger : TOKENS.response}
-        state={c2ZeroRows > 0.3 ? 'error' : 'active'}
+        accent={c2ZeroRows > 0.3 || c4Abort > 0.3 ? TOKENS.danger : TOKENS.response}
+        state={c2ZeroRows > 0.3 || c4Abort > 0.3 ? 'error' : c1Reads >= 0.85 ? 'active' : 'idle'}
         badge={
           c4Abort > 0.3
             ? { text: 'ERROR 40001', tone: 'danger', icon: 'cross' }
@@ -148,7 +149,7 @@ export const Chapter03_OptimisticConcurrency: React.FC = () => {
         colorScheme={isC4 ? 'violet' : dbVersion === 2 ? 'emerald' : 'blue'}
         versionLabel={`v${dbVersion}`}
         overlayIcon={isC4 ? 'lock' : dbVersion === 2 ? 'check' : 'none'}
-        state={isC3 && c3Flash > 0.3 ? 'waiting' : dbVersion === 2 ? 'success' : 'active'}
+        state={isC3 && c3Flash > 0.3 ? 'waiting' : dbVersion === 2 ? 'success' : c1Ver1 >= 0.85 ? 'active' : 'idle'}
         badge={{ text: `VERSION: ${dbVersion}`, tone: dbVersion === 2 ? 'success' : 'cyan' }}
       />
 
@@ -193,7 +194,7 @@ export const Chapter03_OptimisticConcurrency: React.FC = () => {
         from={getAnchorPort(aliceBounds, 'right')}
         to={getAnchorPort(srvABounds, 'left')}
         obstacles={obstacles}
-        revealProgress={c1Opt}
+        revealProgress={Math.max(c1Reads, c1Opt)}
         packetProgress={pktOpt}
         color={TOKENS.request}
       />
@@ -202,7 +203,7 @@ export const Chapter03_OptimisticConcurrency: React.FC = () => {
         from={getAnchorPort(bobBounds, 'right')}
         to={getAnchorPort(srvBBounds, 'left')}
         obstacles={obstacles}
-        revealProgress={c1Opt}
+        revealProgress={Math.max(c1Reads, c1Opt)}
         packetProgress={pktOpt}
         color={TOKENS.response}
       />

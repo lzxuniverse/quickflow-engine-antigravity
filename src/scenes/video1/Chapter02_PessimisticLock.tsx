@@ -124,13 +124,13 @@ export const Chapter02_PessimisticLock: React.FC = () => {
         label="Bob"
         shirtColor="#7C3AED"
         device="laptop"
-        state={isC4 && c4Skip > 0.3 ? 'success' : isC2 && c2Rejects > 0.3 ? 'error' : 'waiting'}
+        state={isC4 && c4Skip > 0.3 ? 'success' : isC2 && c2Rejects > 0.3 ? 'error' : (c2Wait > 0.2 || c1Finish > 0.3) ? 'waiting' : 'idle'}
         badge={
           isC4 && c4Skip > 0.3
             ? { text: 'CLAIMS 403', tone: 'success', icon: 'check' }
             : isC2 && c2Rejects > 0.3
             ? { text: 'ROOM TAKEN', tone: 'danger', icon: 'cross' }
-            : c2Wait > 0.2 || isLocked
+            : c2Wait > 0.2 || c1Finish > 0.3
             ? { text: 'WAITING IN LINE', tone: 'pending', icon: 'clock' }
             : undefined
         }
@@ -143,7 +143,7 @@ export const Chapter02_PessimisticLock: React.FC = () => {
         label={aliceCommitted ? 'Lock Released' : isLocked ? 'Row 402 Locked' : 'Row 402 Free'}
         sublabel={aliceCommitted ? 'Owner: Alice (Done)' : isLocked ? 'Owner: Alice' : 'Ready'}
         locked={isLocked}
-        state={isC3 && c3Deadlock > 0.3 ? 'error' : isLocked ? 'locked' : 'success'}
+        state={isC3 && c3Deadlock > 0.3 ? 'error' : isLocked ? 'locked' : aliceCommitted ? 'success' : 'idle'}
       />
 
       {/* Database */}
@@ -153,7 +153,7 @@ export const Chapter02_PessimisticLock: React.FC = () => {
         label="Bookings DB"
         colorScheme={aliceCommitted ? 'emerald' : isC3 && c3Deadlock > 0.3 ? 'coral' : 'amber'}
         overlayIcon={aliceCommitted ? 'check' : isLocked ? 'lock' : 'none'}
-        state={aliceCommitted ? 'success' : 'active'}
+        state={aliceCommitted ? 'success' : isLocked ? 'active' : 'idle'}
         badge={
           aliceCommitted
             ? { text: '402 BOOKED', tone: 'success', icon: 'check' }

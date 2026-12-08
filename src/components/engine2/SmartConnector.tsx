@@ -439,6 +439,10 @@ export const SmartConnector: React.FC<SmartConnectorProps> = ({
         return Math.abs(lx) < badgeW / 2 + LINE_CLEAR && Math.abs(ly) < badgeH / 2 + LINE_CLEAR;
       });
       if (hitLine) return false;
+      if (showMismatchX) {
+        const xBox: Rect = { x: initSample.x - 19, y: initSample.y - 19, width: 38, height: 38 };
+        if (rectsOverlap(box, xBox, 3)) return false;
+      }
       return !obstacles.some((ob) => rectsOverlap(box, ob, 6));
     };
     const pref = labelOffsetY >= 0 ? 1 : -1;
@@ -464,23 +468,39 @@ export const SmartConnector: React.FC<SmartConnectorProps> = ({
   }
 
   const labelAngleDeg = (labelAngleRad * 180) / Math.PI;
-  const rawMismatch = label
-    ? route === 'curved'
-      ? { x: labelCenter.x, y: labelCenter.y + badgeH / 2 + 24 }
-      : samplePolyline(pts, 0.88)
-    : initSample;
-  const mismatchNearBadge = label && Math.abs(rawMismatch.x - labelCenter.x) < badgeW / 2 + 24 && Math.abs(rawMismatch.y - labelCenter.y) < badgeH / 2 + 24;
-  const mismatchPos = mismatchNearBadge
-    ? { x: rawMismatch.x, y: labelCenter.y + badgeH / 2 + 26 }
-    : rawMismatch;
+  // Always center the mismatch X marker at the exact midpoint of the connector path
+  const mismatchPos = initSample;
 
   const tone = LABEL_TONES[labelTone];
 
   const isReady = revealProgress >= 0.95;
-  // Continuous live flow at calm, readable speed (~2.8s per cycle)
-  const continuousT = (frame % 84) / 84;
-  const showPacket = isReady && !showMismatchX;
-  const rawPktT = typeof packetProgress === 'number' ? packetProgress : continuousT;
+  // Uniform slow pixel speed across ALL connectors regardless of length or clip
+  let pathLengthPx = 0;
+  if (effectiveRoute === 'curved') {
+    const p1 = { x: from.x, y: from.y };
+    const p2 = { x: midX, y: midY };
+    const p3 = { x: to.x, y: to.y };
+    const steps = 12;
+    let prev = p1;
+    for (let i = 1; i <= steps; i++) {
+      const t = i / steps;
+      const cur = {
+        x: (1 - t) * (1 - t) * p1.x + 2 * (1 - t) * t * p2.x + t * t * p3.x,
+        y: (1 - t) * (1 - t) * p1.y + 2 * (1 - t) * t * p2.y + t * t * p3.y,
+      };
+      pathLengthPx += Math.hypot(cur.x - prev.x, cur.y - prev.y);
+      prev = cur;
+    }
+  } else {
+    for (let i = 0; i < pts.length - 1; i++) {
+      pathLengthPx += Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y);
+    }
+  }
+  const PACKET_PX_PER_FRAME = 2.2;
+  const uniformCycleFrames = Math.max(48, Math.round(pathLengthPx / PACKET_PX_PER_FRAME));
+  const continuousT = (frame % uniformCycleFrames) / uniformCycleFrames;
+  const showPacket = isReady && !showMismatchX && packetProgress !== -1;
+  const rawPktT = continuousT;
   const pktT = reversePacket ? 1 - rawPktT : rawPktT;
   const pktPos =
     effectiveRoute === 'curved'
@@ -517,7 +537,7 @@ export const SmartConnector: React.FC<SmartConnectorProps> = ({
     >
       {dashed && (
         <defs>
-          <mask id={maskId}>
+          <mask id={maskId} maskUnits="userSpaceOnUse" x={-50} y={-50} width={1828} height={800}>
             <path
               d={d}
               fill="none"

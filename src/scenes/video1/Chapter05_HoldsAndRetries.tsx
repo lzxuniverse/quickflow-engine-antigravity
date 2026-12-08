@@ -131,7 +131,7 @@ export const Chapter05_HoldsAndRetries: React.FC = () => {
             activeHold={!ttlExpired}
             ttlProgress={ttl}
             ttlText={ttlExpired ? '00:00' : '10:00'}
-            state={ttlExpired ? 'error' : 'waiting'}
+            state={ttlExpired ? 'error' : (isC1 ? c1Short >= 0.85 : true) ? 'waiting' : 'idle'}
             badge={
               ttlExpired
                 ? { text: 'TTL EXPIRED', tone: 'danger', icon: 'clock' }
@@ -199,14 +199,14 @@ export const Chapter05_HoldsAndRetries: React.FC = () => {
             bounds={c4SrvBounds}
             label="Idempotency Cache"
             accent={TOKENS.request}
-            state="success"
+            state={c4Key >= 0.85 ? 'success' : 'idle'}
             badge={{ text: c4Orig >= 0.95 ? 'CACHED 200 OK' : 'KEY CHECK', tone: 'success', icon: 'check' }}
           />
           <PaymentCardTerminal25D
             id="c5-idemp-pay"
             bounds={c4PayBounds}
             label="Payment Gateway"
-            state="success"
+            state={c4Orig >= 0.85 ? 'success' : 'idle'}
             badge={{ text: 'CHARGED ONCE', tone: 'success', icon: 'check' }}
           />
           <SmartConnector
@@ -241,7 +241,7 @@ export const Chapter05_HoldsAndRetries: React.FC = () => {
             bounds={c5ZombieBounds}
             label="Stale Worker A"
             accent={TOKENS.danger}
-            state="error"
+            state={c5StaleReveal >= 0.2 ? 'error' : 'idle'}
             badge={{ text: 'TOKEN 33', tone: 'danger', icon: 'cross' }}
           />
           <ServerRack25D
@@ -249,7 +249,7 @@ export const Chapter05_HoldsAndRetries: React.FC = () => {
             bounds={c5FreshBounds}
             label="Active Worker B"
             accent={TOKENS.success}
-            state="success"
+            state={c5Token34 >= 0.2 ? 'success' : 'idle'}
             badge={{ text: 'TOKEN 34', tone: 'success', icon: 'check' }}
           />
           <DatabaseCylinder25D
@@ -258,7 +258,7 @@ export const Chapter05_HoldsAndRetries: React.FC = () => {
             label="Storage Engine"
             colorScheme="emerald"
             overlayIcon="lock"
-            state="success"
+            state={c5Token34 >= 0.85 ? 'success' : c5StaleReveal >= 0.85 ? 'active' : 'idle'}
             badge={{ text: 'MAX TOKEN: 34', tone: 'success', icon: 'lock' }}
           />
           <SmartConnector

@@ -180,8 +180,8 @@ export const Chapter01_RaceCondition: React.FC = () => {
         bounds={roomBounds}
         roomNumber="402"
         label="Room 402"
-        state={isDoubleBooking ? 'error' : c1Checks > 0.2 ? 'active' : 'idle'}
-        opacity={isDoubleBooking || c1Checks > 0.2 ? 1 : 0.72}
+        state={isDoubleBooking ? 'error' : 'idle'}
+        opacity={isDoubleBooking ? 1 : 0.72}
         badge={
           isDoubleBooking
             ? { text: 'DOUBLE BOOKED', tone: 'danger', icon: 'warn' }

@@ -106,7 +106,7 @@ export const Chapter04_DatabaseConstraints: React.FC = () => {
             bounds={shieldBounds}
             label="DB Guardrail"
             locked={true}
-            state={c1Refuses > 0.3 ? 'error' : c1Guardrail > 0.2 ? 'locked' : 'idle'}
+            state={c1Refuses > 0.3 ? 'error' : c1Forgets >= 0.85 || c1Guardrail > 0.2 ? 'locked' : 'idle'}
           />
           <DatabaseCylinder25D
             id="c4-db"
@@ -114,7 +114,7 @@ export const Chapter04_DatabaseConstraints: React.FC = () => {
             label="Bookings DB"
             colorScheme={c1Refuses > 0.3 ? 'coral' : 'blue'}
             overlayIcon={c1Refuses > 0.3 ? 'cross' : 'lock'}
-            state={c1Refuses > 0.3 ? 'error' : c1Guardrail > 0.2 ? 'active' : 'idle'}
+            state={c1Refuses > 0.3 ? 'error' : c1Guardrail >= 0.85 ? 'active' : 'idle'}
             badge={c1Refuses > 0.3 ? { text: 'WRITE REFUSED', tone: 'danger', icon: 'cross' } : undefined}
           />
           <HotelRoom25D
@@ -141,7 +141,7 @@ export const Chapter04_DatabaseConstraints: React.FC = () => {
             from={getAnchorPort(shieldBounds, 'right')}
             to={getAnchorPort(dbBounds, 'left')}
             obstacles={c1Obstacles}
-            revealProgress={c1Forgets}
+            revealProgress={c1Guardrail}
             color={c1Refuses > 0.3 ? TOKENS.danger : TOKENS.pending}
           />
           <SmartConnector
@@ -277,7 +277,7 @@ export const Chapter04_DatabaseConstraints: React.FC = () => {
             label="Inventory Counter"
             colorScheme="emerald"
             overlayIcon="check"
-            state="success"
+            state={c4Ten >= 0.85 ? 'success' : 'idle'}
             badge={{ text: 'AVAILABLE >= 0', tone: 'success', icon: 'check' }}
           />
           <MetadataPanel x={1060} y={175} width={540} title="Atomic Counter" accent={TOKENS.success} opacity={Math.max(0.45, c4Check)}>
