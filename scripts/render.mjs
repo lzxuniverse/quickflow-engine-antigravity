@@ -49,15 +49,17 @@ function findActiveRenderProcesses(compositionId) {
     [
       '-NoProfile',
       '-Command',
-      `Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'remotion.*render.*${compositionId}' } | Select-Object -ExpandProperty ProcessId`,
+      `Get-CimInstance Win32_Process | Where-Object { $_.ProcessId -ne $PID -and $_.Name -notmatch '^(powershell|pwsh)(\\.exe)?$' -and $_.CommandLine -match 'remotion.*render.*${compositionId}' } | Select-Object -ExpandProperty ProcessId`,
     ],
     { encoding: 'utf8', windowsHide: true, timeout: 8000 }
   );
   if (ps.status !== 0 || !ps.stdout) return [];
   return ps.stdout
     .split(/\r?\n/)
-    .map((s) => Number(s.trim()))
-    .filter((n) => Number.isFinite(n) && n !== process.pid);
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map((s) => Number(s))
+    .filter((n) => Number.isInteger(n) && n > 0 && n !== process.pid);
 }
 
 function resolveTool(relPath, fallbackName) {
