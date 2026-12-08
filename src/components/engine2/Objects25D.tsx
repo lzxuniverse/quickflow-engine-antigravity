@@ -31,7 +31,7 @@ const ObjectShell: React.FC<
   if (opacity <= 0.01) return null;
   const ring = STATE_RING[state];
   const isHighlighted = state !== 'idle';
-  const activeScale = state === 'active' ? 1.04 * scale : isHighlighted ? 1.02 * scale : scale;
+  const activeBoost = state === 'active' ? 1.04 : isHighlighted ? 1.02 : 1;
   const floatY = isHighlighted ? Math.sin(((frame % 90) / 90) * Math.PI * 2) * 4 : 0;
   const pulseGlow = isHighlighted ? 0.55 + 0.35 * Math.sin(((frame % 60) / 60) * Math.PI * 2) : 0.25;
 
@@ -83,7 +83,7 @@ const ObjectShell: React.FC<
         boxSizing: 'border-box',
         overflow: 'visible',
         opacity,
-        transform: `scale(${activeScale})`,
+        transform: `scale(${scale})`,
         transformOrigin: 'center center',
       }}
     >
@@ -169,7 +169,7 @@ const ObjectShell: React.FC<
           display: 'flex',
           alignItems: 'flex-end',
           justifyContent: 'center',
-          transform: `translateY(${floatY.toFixed(2)}px) scale(${iconScale.toFixed(3)})`,
+          transform: `translateY(${floatY.toFixed(2)}px) scale(${(iconScale * activeBoost).toFixed(3)})`,
           transformOrigin: 'center bottom',
           filter: isHighlighted
             ? `brightness(1.1) saturate(1.16) drop-shadow(0 12px 22px rgba(0,0,0,0.62)) drop-shadow(0 0 12px ${ring}66)`
