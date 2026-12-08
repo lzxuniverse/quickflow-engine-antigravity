@@ -423,7 +423,7 @@ export const SmartConnector: React.FC<SmartConnectorProps> = ({
       const n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 4));
       for (let k = 0; k <= n; k++) pathSamples.push({ x: a.x + ((b.x - a.x) * k) / n, y: a.y + ((b.y - a.y) * k) / n });
     }
-    const LINE_CLEAR = 14;
+    const LINE_CLEAR = 11;
     const boxClear = (cx: number, cy: number, a: number) => {
       const ca = Math.cos(a);
       const sa = Math.sin(a);
@@ -443,18 +443,18 @@ export const SmartConnector: React.FC<SmartConnectorProps> = ({
         const xBox: Rect = { x: initSample.x - 19, y: initSample.y - 19, width: 38, height: 38 };
         if (rectsOverlap(box, xBox, 3)) return false;
       }
-      return !obstacles.some((ob) => rectsOverlap(box, ob, 6));
+      return !obstacles.some((ob) => rectsOverlap(box, ob, 8));
     };
     const pref = labelOffsetY >= 0 ? 1 : -1;
     const ts = [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74];
     outer: for (const side of [pref, -pref]) {
-      for (const t of ts) {
-        const p = samplePolyline(pts, t);
-        const a = normalizeAngleRad(p.angle);
-        const nearVertical = Math.abs(Math.cos(p.angle)) < 0.35;
-        const nx = -Math.sin(a);
-        const ny = Math.cos(a);
-        for (let mag = 30; mag <= 190; mag += 8) {
+      for (let mag = 28; mag <= 94; mag += 6) {
+        for (const t of ts) {
+          const p = samplePolyline(pts, t);
+          const a = normalizeAngleRad(p.angle);
+          const nearVertical = Math.abs(Math.cos(p.angle)) < 0.35;
+          const nx = -Math.sin(a);
+          const ny = Math.cos(a);
           const cx = nearVertical ? p.x + side * (mag + badgeW / 2 - 20) : p.x + side * mag * nx;
           const cy = nearVertical ? p.y : p.y + side * mag * ny;
           if (boxClear(cx, cy, a)) {
@@ -496,8 +496,9 @@ export const SmartConnector: React.FC<SmartConnectorProps> = ({
       pathLengthPx += Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y);
     }
   }
-  const PACKET_PX_PER_FRAME = 2.2;
-  const uniformCycleFrames = Math.max(48, Math.round(pathLengthPx / PACKET_PX_PER_FRAME));
+  // Uniform slow speed + phase-locked tiers so parallel/symmetric branches stay synchronized
+  const uniformCycleFrames =
+    pathLengthPx <= 280 ? 96 : pathLengthPx <= 440 ? 144 : pathLengthPx <= 620 ? 192 : 240;
   const continuousT = (frame % uniformCycleFrames) / uniformCycleFrames;
   const showPacket = isReady && !showMismatchX && packetProgress !== -1;
   const rawPktT = continuousT;

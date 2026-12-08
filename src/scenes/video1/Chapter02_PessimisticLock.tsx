@@ -59,12 +59,12 @@ export const Chapter02_PessimisticLock: React.FC = () => {
 
   const camX = 0;
 
-  const aliceBounds: Rect = { x: 60, y: 74, width: 280, height: 255 };
-  const bobBounds: Rect = { x: 60, y: 340, width: 280, height: 255 };
-  const lockBounds: Rect = { x: 510, y: 175, width: 265, height: 245 };
-  const dbBounds: Rect = { x: 950, y: 175, width: 245, height: 245 };
-  const roomBounds: Rect = { x: 1380, y: 76, width: 250, height: 240 };
-  const room403Bounds: Rect = { x: 1380, y: 344, width: 250, height: 240 };
+  const aliceBounds: Rect = { x: 40, y: 74, width: 280, height: 255 };
+  const bobBounds: Rect = { x: 40, y: 340, width: 280, height: 255 };
+  const lockBounds: Rect = { x: 505, y: 175, width: 265, height: 245 };
+  const dbBounds: Rect = { x: 895, y: 175, width: 245, height: 245 };
+  const roomBounds: Rect = { x: 1390, y: 76, width: 250, height: 240 };
+  const room403Bounds: Rect = { x: 1390, y: 344, width: 250, height: 240 };
   const c3PanelRect: Rect = { x: 540, y: 448, width: 465, height: 155 };
   const obstacles: Rect[] = isC3
     ? [aliceBounds, bobBounds, lockBounds, dbBounds, roomBounds, room403Bounds, c3PanelRect]
