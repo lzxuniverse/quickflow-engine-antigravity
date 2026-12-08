@@ -266,7 +266,7 @@ export const Chapter04_DatabaseConstraints: React.FC = () => {
           <HotelBuilding25D
             id="c4-hotel"
             bounds={hotelBounds}
-            label="10 Standard Rooms"
+            label="10 King Rooms"
             sublabel="Counted Pool"
             state="active"
             badge={{ text: 'POOL: 10', tone: 'cyan' }}
