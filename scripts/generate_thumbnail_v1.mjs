@@ -1,3 +1,10 @@
+/**
+ * LEGACY PRE-UPGRADE V1 THUMBNAIL SCRIPT (historical Video #001 draft).
+ * Superseded by QuickFlow Engine 2.0 Cinematic 3D Motion Graphics Thumbnail Standard
+ * (see AGENTS.md, .agents/skills/quickflow-art-direction/SKILL.md, and
+ * public/brand/canonical-thumbnail-v1.jpg). Do NOT copy legacy category badges
+ * ("UNDER THE HOOD") or diagram-style layouts for future episodes.
+ */
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';

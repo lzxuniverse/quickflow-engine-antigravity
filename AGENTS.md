@@ -97,7 +97,8 @@ Progressively load the relevant `SKILL.md` files from `.agents/skills/` by phase
   npm run render -- --video <N>
   ```
 - **Deliverables (`out/`):**
-  - `Video<N>-Thumbnail.png` (`3840 × 2160`, solid `#1D2636`, `MCP SERIES` badge `22–26%` width for MCP without episode number, readable at `250px`, clear bottom-right `x > 3240, y > 1840`).
+  - `Video<N>-Thumbnail.png` (or `.jpg`, `16:9`, `3840 × 2160` preferred, `<= 2 MB` YouTube upload limit, bottom-right duration overlay safe area clear `x > 3240, y > 1840`).
+    - **Thumbnail Mindset (Engine 2.0):** *The thumbnail creates the question. The video delivers the answer. Don't just visualize technology. Visualize curiosity.* Use **Stylized 3D Motion Graphics** (`#1D2636` slate-navy canvas, `#D946EF → #7563FF → #22D3EE` center-aligned chamfered headline `2–6` words, readable at `320 × 180`), unified glass/metallic materials, and **zero** unnecessary badges/text (NO category/pillar/series/episode badges like `MCP SERIES`, `UNDER THE HOOD`, `AI SERIES`, `SECURITY SERIES`, NO tagline, NO channel name). Reference `public/brand/canonical-thumbnail-v1.jpg` for visual DNA, quality, and lighting—never copy it as a rigid template. See `quickflow-art-direction` & `quickflow-visual-qa` for the full 9-step workflow & 19-point Quality Gate.
   - `Video<N>-Captions.en.srt`
   - `Video<N>-YouTube-Package.md` containing:
     1. `FINAL TITLE` (`MCP #XX | ...` or approved series format, `<= 100` chars, count outside block).

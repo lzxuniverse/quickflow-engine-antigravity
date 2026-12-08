@@ -51,3 +51,24 @@ Design every QuickFlow scene like a broadcast-grade technical explainer, **never
 - **Tiny Mobile Text:** Any visible text `< 22px` (`< 4.13px` at 360px) or `< 24px` explanatory labels.
 - **Line-Through-Label / Line-Through-Object:** Connectors crossing over badge text or penetrating an object's interior.
 - **Decorative Neon Overload:** Unmotivated outer glows or background grids during dense explanations.
+
+---
+
+## 3. Cinematic Thumbnail Direction (QuickFlow Engine 2.0)
+
+**The thumbnail creates the question. The video delivers the answer. Don't just visualize technology. Visualize curiosity.**
+
+### A. Philosophy & Visual Identity
+- A QuickFlow thumbnail is **never** a presentation slide, technical architecture diagram, software dashboard, coding tutorial cover, or summary of the video.
+- Use **Premium Cinematic 3D Motion Graphics — Stylized Technology Visualization**: sculptural geometric objects, unified glass & metallic materials, refined cinematic lighting, controlled emissive edges, meaningful directional motion effects, strong spatial depth, and clear foreground-background separation.
+- Translate physical objects (doors, buildings, vehicles, computers, locks, servers) into stylized motion-graphics symbols—never mix photorealistic real-world photos with digital 3D objects, and avoid generic cyberpunk, gaming-poster, or neon clutter.
+- Preserve official brand tokens: `#1D2636` slate-navy canvas (localized lighting allowed), `#D946EF → #7563FF → #22D3EE` headline gradient, `#22D3EE` cyan & `#7563FF` violet accents, and `QuickFlowDisplay` (`Tektur-Black`).
+
+### B. Headline & Zero-Badge Rules
+- **Headline:** `2–6` words, curiosity-driven, plain Global Mass Tech English, complementary to (not repeating) the YouTube title, **center-aligned independently per line** relative to the full canvas, crisp at `320 × 180` mobile preview.
+- **Zero Unnecessary Branding Elements:** NEVER display content pillar badges, category labels (`UNDER THE HOOD`, `AI SERIES`, `SECURITY SERIES`, `MCP SERIES`), episode numbers, brand tagline, channel name, explanatory subtitles, or decorative labels. Essential object-integrated text (e.g. `402` on a hotel door) is allowed only when central to the story.
+
+### C. Canonical Reference & Autonomous 9-Step Workflow
+- **Canonical Reference:** `public/brand/canonical-thumbnail-v1.jpg` (`ONE ROOM. TWO BOOKINGS?`). Preserve its visual DNA (materiality, lighting, curiosity gap, mobile legibility, zero clutter)—**never** reuse it as a rigid template (do not force doors, warning triangles, or symmetrical splits when another visual relationship—contrast, transformation, cause-and-effect, failure-and-recovery, hidden mechanism—fits the topic better).
+- **Pre-Design Analysis:** Identify (1) central tech problem, (2) mass-audience hook, (3) strongest visual metaphor, (4) single hero object, (5) curiosity relationship, (6) what stays unrevealed until watching.
+- **Autonomous Execution:** (1) Analyze final script → (2) Identify curiosity trigger → (3) Draft complementary title + headline → (4) Select visual metaphor → (5) Compose 3D motion-graphics frame → (6) Generate `16:9` (`3840 × 2160` preferred, `<= 2 MB`) → (7) Inspect at `320 × 180` → (8) Fix mandatory issues only → (9) Deliver final asset.

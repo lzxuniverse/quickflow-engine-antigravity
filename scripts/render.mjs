@@ -169,14 +169,54 @@ async function assembleAndVerifyPackage(videoNum) {
   }
 
   const srtPath = path.join(ROOT, 'out', `Video${videoNum}-Captions.en.srt`);
-  const thumbOut = path.join(ROOT, 'out', `Video${videoNum}-Thumbnail.png`);
+  const thumbPng = path.join(ROOT, 'out', `Video${videoNum}-Thumbnail.png`);
+  const thumbJpg = path.join(ROOT, 'out', `Video${videoNum}-Thumbnail.jpg`);
   const thumbPub = path.join(ROOT, 'public', `video${videoNum}`, 'thumbnail.png');
-  const thumbnailPath = (await exists(thumbOut)) ? thumbOut : (await exists(thumbPub)) ? thumbPub : null;
+  const thumbnailPath = (await exists(thumbPng))
+    ? thumbPng
+    : (await exists(thumbJpg))
+    ? thumbJpg
+    : (await exists(thumbPub))
+    ? thumbPub
+    : null;
 
   const missing = [];
   if (!(await exists(srtPath))) missing.push(`out/Video${videoNum}-Captions.en.srt`);
-  if (!thumbnailPath) missing.push(`out/Video${videoNum}-Thumbnail.png`);
+  if (!thumbnailPath) missing.push(`out/Video${videoNum}-Thumbnail.png (or .jpg)`);
   if (!(await exists(pkgPath))) missing.push(`out/Video${videoNum}-YouTube-Package.md`);
+
+  let thumbnailMeta = null;
+  if (thumbnailPath) {
+    const st = await stat(thumbnailPath);
+    const ffprobe = await resolveTool('.tools/ffmpeg/ffprobe.exe', 'ffprobe');
+    const tp = spawnSync(
+      ffprobe,
+      ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'json', thumbnailPath],
+      { encoding: 'utf8', windowsHide: true, timeout: 15000 }
+    );
+    let width = null;
+    let height = null;
+    if (tp.status === 0 && tp.stdout) {
+      try {
+        const parsed = JSON.parse(tp.stdout);
+        width = parsed.streams?.[0]?.width ?? null;
+        height = parsed.streams?.[0]?.height ?? null;
+      } catch {}
+    }
+    const aspectOk = width && height ? Math.abs(width / height - 16 / 9) < 0.02 : true;
+    const minResOk = width && height ? width >= 1280 && height >= 720 : true;
+    const sizeOk = st.size <= 2 * 1024 * 1024;
+    if (!aspectOk) missing.push(`Thumbnail aspect ratio not 16:9 (${width}x${height})`);
+    if (!minResOk) missing.push(`Thumbnail below 1280x720 (${width}x${height})`);
+    if (!sizeOk) missing.push(`Thumbnail exceeds 2 MB YouTube limit (${(st.size / (1024 * 1024)).toFixed(2)} MB)`);
+    thumbnailMeta = {
+      width,
+      height,
+      preferred4K: width === 3840 && height === 2160,
+      bytes: st.size,
+      youtubeSizeOk: sizeOk,
+    };
+  }
 
   let hasTitle = false;
   let hasDescription = false;
@@ -196,6 +236,7 @@ async function assembleAndVerifyPackage(videoNum) {
     packageFile: (await exists(pkgPath)) ? path.relative(ROOT, pkgPath).replaceAll('\\', '/') : null,
     srtFile: (await exists(srtPath)) ? path.relative(ROOT, srtPath).replaceAll('\\', '/') : null,
     thumbnailFile: thumbnailPath ? path.relative(ROOT, thumbnailPath).replaceAll('\\', '/') : null,
+    thumbnailMeta,
     sections: { title: hasTitle, description: hasDescription, quiz: hasQuiz },
     missing,
   };
