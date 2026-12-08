@@ -1,0 +1,33 @@
+1
+00:00:00,267 --> 00:00:07,817
+One request. Three apps. How does an AI
+actually connect them? Imagine asking
+
+2
+00:00:07,829 --> 00:00:12,867
+it to find an invoice, check your calendar,
+and prepare a reminder draft—not sent.
+
+3
+00:00:13,729 --> 00:00:18,867
+Before MCP, those connections existed,
+just wired differently for every app.
+
+4
+00:00:20,200 --> 00:00:23,888
+MCP gives AI apps and tools
+a shared interface:
+
+5
+00:00:24,200 --> 00:00:26,925
+how to discover capabilities
+and request actions.
+
+6
+00:00:27,788 --> 00:00:29,438
+It does not decide what to do.
+
+7
+00:00:30,300 --> 00:00:34,950
+Your AI app still coordinates decisions
+and enforces its configured policies.

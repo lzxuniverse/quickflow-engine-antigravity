@@ -1,0 +1,69 @@
+{
+  "compositionId": "Benchmark-UnifiedMotion-V2",
+  "url": "http://localhost:3000/Benchmark-UnifiedMotion-V2",
+  "timestamp": "2026-12-07T01:14:25.115Z",
+  "phaseA": {
+    "label": "Phase A: Chromium Headless",
+    "fontLoaded": true,
+    "frameChecks": [
+      {
+        "target": 45,
+        "actual": 45
+      },
+      {
+        "target": 280,
+        "actual": 280
+      },
+      {
+        "target": 454,
+        "actual": 454
+      },
+      {
+        "target": 500,
+        "actual": 500
+      },
+      {
+        "target": 610,
+        "actual": 610
+      },
+      {
+        "target": 740,
+        "actual": 740
+      }
+    ],
+    "playbackAdvancedFrom440To": 464,
+    "errors": []
+  },
+  "phaseB": {
+    "label": "Phase B: Google Chrome Headed",
+    "fontLoaded": true,
+    "frameChecks": [
+      {
+        "target": 45,
+        "actual": 45
+      },
+      {
+        "target": 280,
+        "actual": 280
+      },
+      {
+        "target": 454,
+        "actual": 454
+      },
+      {
+        "target": 500,
+        "actual": 500
+      },
+      {
+        "target": 610,
+        "actual": 610
+      },
+      {
+        "target": 740,
+        "actual": 740
+      }
+    ],
+    "playbackAdvancedFrom440To": 465,
+    "errors": []
+  }
+}

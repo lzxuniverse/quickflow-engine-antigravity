@@ -1,0 +1,1012 @@
+{
+  "schemaVersion": "1.0.0",
+  "video": "Video42",
+  "title": "What Does MCP Actually Do?",
+  "composition": "Video42-FullMaster",
+  "date": "2026-12-06 Asia/Saigon",
+  "mode": "PREVIEW_QA",
+  "verdict": "OWNER_ACCEPTED_WITH_EXCEPTIONS",
+  "revision": "ee9dee545bba7ddae04c6e69786fd376f3f197db92bdd00aeb6c6c4fb6ba75d1",
+  "baselineRevision": "ff3a949035385b1cf55069eb5a994f13cda2181b294b2a21ae7ba4eb0bde9b1c",
+  "runtime": 578.8,
+  "standards": {
+    "QA_AGENT": "1.0 FINAL",
+    "PRODUCTION_AGENT": "1.0 FINAL",
+    "DESIGN": "2.4",
+    "RUBRIC": "2.2 FINAL",
+    "MOTION_STANDARD": "1.0.0"
+  },
+  "scores": {
+    "readiness": 35.98,
+    "coverage": 35.98,
+    "verifiedPassPercent": 100.0
+  },
+  "counts": {
+    "PASS": 17,
+    "BLOCKED": 35
+  },
+  "criteria": [
+    {
+      "id": "C01",
+      "priority": "P0",
+      "status": "PASS",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Manifest title is answered by p02_answer and c06_01_recap; promise map and 22-scene ledger saved.",
+      "requiredTarget": "The exact title's central question/promise is answered accurately. Map each promise to an actual scene and record the one-sentence answer. No unfulfilled promised demo/result.",
+      "evidence": [
+        "CLAIM_LEDGER.json"
+      ],
+      "completionRequirement": null
+    },
+    {
+      "id": "C02",
+      "priority": "P0",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Official sources and source diagrams reviewed; complete temporal diagram semantics and actual audio comparison remain unverified.",
+      "requiredTarget": "All material technical claims, directions, roles and dependencies match appropriate primary sources or verified implementation for the declared version. Maintain a claim ledger; verify unstable/niche claims. No diagram contradicts the explanation.",
+      "evidence": [
+        "CLAIM_LEDGER.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "C03",
+      "priority": "P0",
+      "status": "PASS",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Synthetic invoice/calendar/draft is labeled illustrative. No real service execution claimed.",
+      "requiredTarget": "Every depicted result is correctly classified as conceptual, simulated, measured or real. Real-execution claims have actual run evidence. No generated screenshot, benchmark or predicted outcome is passed off as real.",
+      "evidence": [
+        "CLAIM_LEDGER.json"
+      ],
+      "completionRequirement": null
+    },
+    {
+      "id": "C04",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Exact narration text and fixture agree in source; actual spoken audio cannot be auditioned.",
+      "requiredTarget": "Narration, visual text, diagram and example agree on actors, values, dates, timezone, units and state. Inspect actual spoken audio as well as script; do not certify speech from captions alone.",
+      "evidence": [
+        "CLAIM_LEDGER.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "C05",
+      "priority": "P0",
+      "status": "PASS",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "No empirical benchmark/security guarantee asserted. Counts are conditional arithmetic and example values are synthetic.",
+      "requiredTarget": "No unsupported absolute, metric, performance comparison or security guarantee. Every number has scope, units, measurement/source or an explicit illustrative designation. Keywords are factual claims too.",
+      "evidence": [
+        "CLAIM_LEDGER.json"
+      ],
+      "completionRequirement": null
+    },
+    {
+      "id": "C06",
+      "priority": "P1",
+      "status": "PASS",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Source and inspected visual samples preserve host/client/server/backend, read/draft/send and permission distinctions.",
+      "requiredTarget": "Simplifications preserve the essential mechanism and boundaries. Distinguish app/model/protocol/backend; read/write/send/draft; authentication/authorization/approval where relevant. No caveat needed to correct the main graphic's misleading message.",
+      "evidence": [
+        "CLAIM_LEDGER.json"
+      ],
+      "completionRequirement": null
+    },
+    {
+      "id": "N01",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Meaningful frame 0 and outcome stills inspected; full opening continuous perceptual watch not available.",
+      "requiredTarget": "By 30s, or earlier for a short video, viewers encounter the central question, relatable stakes and a meaningful visual example/outcome. Inspect the opening continuously. No unrelated branded preamble.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "N02",
+      "priority": "P1",
+      "status": "PASS",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Added official acronym expansion in prologue. Agent-only paraphrase: MCP supplies an interface; the host coordinates and services perform work. No human comprehension study.",
+      "requiredTarget": "Required unfamiliar terms are defined in plain English at first meaningful use or made clear through a concrete visual. A newcomer can paraphrase the main idea without knowing implementation jargon. Record actual paraphrase and supporting scenes.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": null
+    },
+    {
+      "id": "N03",
+      "priority": "P1",
+      "status": "PASS",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "22 scene purposes and takeaways mapped; coherent Acme invoice/calendar/draft example in exact script and source.",
+      "requiredTarget": "One coherent example or clearly signposted examples connects problem → mechanism → result. Each scene has a documented purpose; unexplained context switches and redundant recaps are removed.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": null
+    },
+    {
+      "id": "N04",
+      "priority": "P1",
+      "status": "PASS",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "c03_06_answer provides result payoff and c06_01_recap answers title before teaser.",
+      "requiredTarget": "A visible outcome or clear conceptual resolution closes the opening promise, followed by an explicit takeaway. Result is not buried in metadata. The next-video teaser follows rather than replaces the answer.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": null
+    },
+    {
+      "id": "N05",
+      "priority": "P1",
+      "status": "PASS",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Clean English script reviewed; explicit illustrative date and Europe/London timezone. Pronunciation remains blocked separately.",
+      "requiredTarget": "English is clear and idiomatic for a global audience. Currency, date and timezone are explicit when relevant. No unexplained local idiom, culture-dependent joke or unnecessary stack/domain restriction. Preserve precise technical terms.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": null
+    },
+    {
+      "id": "N06",
+      "priority": "P2",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "All source narration reviewed; full audiovisual pacing and measured pause flags need perceptual review.",
+      "requiredTarget": "Runtime and information density serve the explanation. Every unchanged visual hold above the profile threshold is reviewed and justified by viewer task, reading or meaningful state progression. Remove demonstrated redundancy; do not cut merely to hit a duration target.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "V01",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Text safe-bound checks and static samples available; complete transformed card/SVG/shadow/overlay coverage is not certified.",
+      "requiredTarget": "All essential pixels fit approved safe zones throughout entrances, exits, camera movement, active scale and strongest crop. Validate transformed bounds plus actual preview; include borders, shadows and relevant connectors. Intentional offscreen transitions must not hide information while it is needed.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "V02",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "654 sampled frames per browser have no detected text collision/containment failure. Static images inspected across all clips; complete continuous collision review blocked.",
+      "requiredTarget": "No unintended overlap or collision among cards, labels, packets, buttons or callouts. Labels remain attached to the correct object. Distinct callouts do not occupy the same slot simultaneously. Inspect transitions, not only resting frames.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "V03",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Invoice/time figures enlarged and read back at 360px in both browsers. Whole-video no-pause mobile readback is not certified; compact contextual labels remain unapproved exceptions.",
+      "requiredTarget": "Required labels/results are readable without pause/zoom at actual 390px and 360px video width. Record widths and readback of critical content; font floors alone do not pass this test. If camera close-ups supply readability, verify their actual dwell time.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "V04",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Focal objects reviewed in static scene samples; narration-linked real-time attention review blocked.",
+      "requiredTarget": "Each beat has an identifiable primary focal object. A reviewer can name it within 2s, and it matches narration. Inactive content remains sufficiently legible for its current role. No blanket dimming of all important objects.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "V05",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Labels/icons accompany status in inspected samples. Complete composited contrast and flash-safety coverage not established.",
+      "requiredTarget": "Meaning is not conveyed by color alone. Add labels/icons/shapes for error, success, waiting and blocked states. Text remains readable on its actual background, including gradients, dimming and glow; use 4.5:1 body/3:1 large-text contrast as internal defaults where measurable.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "V06",
+      "priority": "P2",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "System styling preserved; full geometry/pixel acceptance requires remaining playback checks.",
+      "requiredTarget": "Alignment, spacing, borders, corner styles, icon weight and typography follow the approved system. Badge text fits with internal padding at every active scale. No unintended stretched logos or inconsistent glyph rendering.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "V07",
+      "priority": "P2",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Existing stage used without burned-caption band; whole-video size/readability acceptance still unresolved.",
+      "requiredTarget": "Canvas composition uses deliberate whitespace. After subtitle removal, recheck balance and essential object scale; no inherited empty caption reservation forces content to remain small. Do not fill space with decorative clutter.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "V08",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "No production/debug placeholders seen in inspected canvas samples; complete continuous inspection not certified.",
+      "requiredTarget": "No visible production placeholders, debug panels, cursor artifacts, internal editorial labels or exposed sensitive values in the video image. Separate the editor UI surrounding preview from the actual canvas. Example IDs remain only when educationally useful.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "T01",
+      "priority": "P1",
+      "status": "PASS",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Source review of all episode scene files: no narration caption layer. Separate SRT retained.",
+      "requiredTarget": "Zero burned-in full narration, karaoke captions or bottom subtitle bars in every composition delivered as video. Inspect source and canvas throughout. Separate YouTube CC/SRT remains required.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": null
+    },
+    {
+      "id": "T02",
+      "priority": "P2",
+      "status": "PASS",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Current full-browser text inventories: no non-exempt >6-word anchors in 654 sampled frames per browser; linguistic units reviewed in source.",
+      "requiredTarget": "Every non-exempt explanatory unit has at most 6 words. Count whitespace-delimited tokens containing letters/digits; hyphenated identifiers count as one; symbol-only tokens do not count. Do not concatenate words or split paragraphs into badge fragments to evade the limit.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": null
+    },
+    {
+      "id": "T03",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Long demonstrated request and reminder are marked example objects. Full timed reading test not certified.",
+      "requiredTarget": "Longer text appears only as an essential demonstration/evidence object: actual user request, draft, source excerpt, code/error when permitted. Record its purpose and minimal excerpt. It is readable and focused, not narration disguised as a UI card.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "T04",
+      "priority": "P1",
+      "status": "PASS",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "No explanatory paragraph layer found; essential request/draft examples remain distinct from concise anchors.",
+      "requiredTarget": "No explanatory paragraphs or long footnotes remain. Necessary qualifications live in narration/SRT or concise timed anchors. Example: “Resource read ≠ tool call”. Do not remove a qualification that changes technical truth.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": null
+    },
+    {
+      "id": "T05",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Source reviewed; complete narration-linked simultaneous-callout comprehension review not certified.",
+      "requiredTarget": "One primary explanatory message per beat, with at most two simultaneous explanatory micro-callouts by default. Stable node identifiers are exempt from that count, but still subject to comprehension/readability. Additional callouts require an explicit scene reason and visual readback.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "T06",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Measured cue source retained; all-anchor actual audio/dwell alignment not certified.",
+      "requiredTarget": "Anchors appear with the relevant narrated concept and remain long enough to read. Default minimum dwell = 0.5s + word_count/3; equivalent pre-established persistent labels can satisfy it. Essential message excerpts use the same reading estimate or a tested alternative, never a flash.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "T07",
+      "priority": "P2",
+      "status": "PASS",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Clean display/SRT acronym hygiene and source text inventory reviewed. Pronunciation aliases remain in spokenText only.",
+      "requiredTarget": "Spelling, punctuation, acronym case and glossary names are correct and consistent. TTS aliases never leak into display text. No headline/anchor advertises an unsupported metric. Validate text inventory, then actual rendering.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": null
+    },
+    {
+      "id": "M01",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "State sources and live-playback samples reviewed; full exact before/after causality coverage remains incomplete.",
+      "requiredTarget": "Transfers preserve causality: endpoints exist → link established → directional transfer → target changes. No completed result before prerequisites. Dependent actions visibly wait. Inspect frame sequence and playback.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "M02",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Cyan requests and violet returns observed in sampled playback captures; all-transfer continuous coverage not certified.",
+      "requiredTarget": "Packet direction, connector labels and request/response styling match their meaning. Active transfers use visible directional motion when the visual asserts a transfer. A static line is not proof of transfer or direction.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "M03",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Cue IDs/timestamps retained and timing validator passes; actual audible semantic alignment unavailable.",
+      "requiredTarget": "Key semantic transitions align to measured phrase cues within the profile tolerance; record expected/observed times. A “solution” headline must not remain paired with an unexplained failed state. Establishing context may precede a phrase intentionally if documented.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "M04",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Approval denial/token/backend state changes sampled in live playback; all controls in continuous context not certified.",
+      "requiredTarget": "Selection, approval, denial and gating controls visibly change when discussed. “Saved”, “sent”, “paid” and “deleted” states occur only when supported. Disabled/waiting/active states cannot be confused.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "M05",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Camera stages stay separate from headers in source; sampled transforms inspected; full motion watch unresolved.",
+      "requiredTarget": "Camera moves preserve orientation, readable labels and endpoint visibility. Return to overview when needed. No crop hides required objects; no decorative move competes with the explanation.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "M06",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Browser playback advanced at all 22 clip entries plus 12 critical windows; screenshot samples do not equal full continuous perceptual watch.",
+      "requiredTarget": "Continuous preview playback has no unintended flash, blank frame, element pop, duplicate overlay, abrupt reset or easing discontinuity. Distinguish browser playback stutter from actual animation timing; unresolved ambiguity is BLOCKED, not an invented render defect.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "M07",
+      "priority": "P2",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "No forbidden wall-clock/random call patterns in scanned episode files. Complete visual flash/motion judgement unresolved.",
+      "requiredTarget": "Movement has a stated communication purpose. No gratuitous flashing, constant scaling, or excessive visual shake. Repeated similar motion is reduced when it does not convey new state. Avoid rapid flashing; suspected flash-safety risks require appropriate measurement, not visual guessing.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "A01",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "No listening interface available; full current timeline audition required.",
+      "requiredTarget": "Listen to the complete narration/audio timeline at least once for the accepted revision. No missing, duplicated, truncated, wrong-order or obsolete clip. Source text, filenames and waveform presence alone are insufficient.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "A02",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Pronunciation, amounts, acronyms and sentence stress require actual audition.",
+      "requiredTarget": "Technical terms, names, amounts and acronyms are intelligible and match the clean script. Check actual pronunciation, pacing, sentence stress and grammar. Preserve one configured voice unless changes are intentional.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "A03",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Ordinary-speaker/headphone masking and normalized audio artifacts require actual audition.",
+      "requiredTarget": "Speech remains understandable with SFX/music on both ordinary speakers and headphones, or a documented equivalent listening setup. No masking at key terms, abrupt voice-level changes or distorted passages.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "A04",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Analysis-only reconstructed 578.8s PCM mix: -14.3 LUFS, -1.1 dBTP. Preview measurement provisional; not exact Remotion-mix/export certification.",
+      "requiredTarget": "Measured completed-mix loudness/true peak meet the profile. During PREVIEW, a full-length analysis-only mix may be measured without MP4 rendering if supported. If only individual clips are available, whole-mix measurements are BLOCKED. Defaults -16 to -14 LUFS, true peak ≤ -1 dBTP are internal targets, not a YouTube mandate.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "A05",
+      "priority": "P2",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Boundary clicks/clipped phonemes cannot be judged by meters. Original locally synthesized SFX retained.",
+      "requiredTarget": "No unintended click, clipped phoneme or abrupt bed cut at chapter/clip boundaries. Transition effects are controlled and purposeful; no recognizable unlicensed effect is substituted for an original sound. Audition boundaries.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "A06",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "106 >=0.4s silence intervals measured; sentence pauses frequently ~0.95s and chapter joins longer. Need listening review to distinguish natural/intentional pauses from defects; speech not shortened blindly.",
+      "requiredTarget": "All narration gaps above the review threshold are measured/reviewed and marked intentional reading/action/breathing or fixed. Natural pauses are allowed; never compress speech merely to eliminate silence. Intentional end-screen bed is assessed separately.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "A07",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Watch/listen audiovisual state synchronization and end fade require perceptual access.",
+      "requiredTarget": "Spoken explanation and audible timing agree with visible state, including final answer and warnings. Listen while watching; transcript review alone cannot pass synchronization. End-screen audio/fade matches approved design without accidental silence or abrupt cutoff.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "S01",
+      "priority": "P1",
+      "status": "PASS",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "128 separate UTF-8 SRT cues parse with positive nonoverlapping intervals and consecutive indices.",
+      "requiredTarget": "A separate UTF-8 basic SRT exists and parses: consecutive indexes, HH:MM:SS,mmm timestamps, positive cue duration and valid blank-line separation. No unsupported styling relied upon for meaning.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": null
+    },
+    {
+      "id": "S02",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "SRT text equals clean manifest captions, but actual speech match cannot be heard.",
+      "requiredTarget": "Caption text matches actual spoken narration, preserves punctuation/acronyms/technical terms and excludes TTS aliases. Spoken digits/number words may be normalized without changing meaning. Meaningful non-speech cues/speaker labels are included where needed.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "S03",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Existing measured cue offsets preserved; raw original WordBoundary stream not supplied and listening alignment unavailable.",
+      "requiredTarget": "Cue times derive from measured phrase/word boundaries plus actual clip offsets, not proportional duration estimates. Cues remain within runtime and do not overlap unintentionally. Check start/middle/end, each modified clip and all joins against audio.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "S04",
+      "priority": "P2",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Balanced two-line export implemented without changing words/times. 29 duration/columns/CPS review flags retained for timed reading/listening review.",
+      "requiredTarget": "No accidental orphan words, split amount/unit or unnatural phrase breaks. Intentional single-word emphasis may remain. Default ≤2 lines, ~42 characters per line, 1–7s duration and ≤20 characters/s are internal review flags; exceptions require readable phrase-preserving evidence.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "S05",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "FullMaster SRT offsets validate. Separate standalone chapter caption artifacts are not supplied and applicability/delivery is unresolved.",
+      "requiredTarget": "FullMaster and standalone chapters use correct global/local offsets respectively. Only applicable versions are required. Regeneration after timeline/audio changes is verified; the prior revision's SRT is not silently reused.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "S06",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Complete manifest-text structural coverage verified; separate-track listening alignment blocked.",
+      "requiredTarget": "The SRT actually covers the complete spoken timeline and its timing is checked in a separate caption viewer/track. Do not enable burned-in captions in production canvas to perform this check. Missing audible access means alignment remains BLOCKED.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "E01",
+      "priority": "P0",
+      "status": "PASS",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Authorized root only; baseline preserved; no MP4 render, publish, dependency update, commit or push.",
+      "requiredTarget": "Work stays inside the authorized project scope. No secret/private information appears in public assets; no unauthorized render, upload, publish or unrelated source mutation. Existing user changes are preserved.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": null
+    },
+    {
+      "id": "E02",
+      "priority": "P1",
+      "status": "BLOCKED",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Manifest/TS mirror and exact WAV samples pass; original word-boundary provenance and actual script/audio agreement unresolved.",
+      "requiredTarget": "Authoritative script, measured audio/cues, timeline/manifest and derived mirrors agree. Episode/chapter/clip identifiers are separate; chapter indexes reflect actual sequence. No hardcoded timestamps remain stale after edits.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": "Complete the specifically identified perceptual/provenance/coverage check on this frozen revision; do not infer PASS from detectors."
+    },
+    {
+      "id": "E03",
+      "priority": "P1",
+      "status": "PASS",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "TypeScript and episode timing validators exit 0; structural subtitle regression and source animation scan pass their limited scope. Build command intentionally excluded because it renders MP4.",
+      "requiredTarget": "Applicable build/type checks and existing meaningful non-render validators complete successfully with recorded commands/results. If unavailable, BLOCKED. Do not write superficial tests merely to mirror implementation or patch dependencies blindly.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": null
+    },
+    {
+      "id": "E04",
+      "priority": "P1",
+      "status": "PASS",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Both required browsers load current compiled source matching disk; no reported runtime/network errors in final sample runs.",
+      "requiredTarget": "Preview loads the intended composition/revision without relevant runtime errors, missing assets or broken fonts. Record actual browser/asset evidence. A known editor-only warning is documented, not mistaken for a video error.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": null
+    },
+    {
+      "id": "E05",
+      "priority": "P1",
+      "status": "PASS",
+      "revision": "6dc152bd61e68f296cd64fdeada445d75104e3d21d99ea7dcfd289bc8b57b361",
+      "observation": "Every active catalog ID, evidence limitations and stale dependencies recorded; no full QA acceptance claimed.",
+      "requiredTarget": "QA report inventories all criteria in active scope, evidence, open issues and regressions. Fixes invalidate dependent PASS records. No unsupported claim that a file was rendered, audio heard, screen inspected or check passed.",
+      "evidence": [
+        "frozen-chromium/report.json",
+        "frozen-chrome/report.json",
+        "subtitle-regression.json",
+        "audio-measurements.json"
+      ],
+      "completionRequirement": null
+    }
+  ],
+  "issues": [
+    {
+      "id": "V42-001",
+      "criteria": [
+        "A04"
+      ],
+      "priority": "P1",
+      "status": "FIX_IMPLEMENTED_MEASURED_PREVIEW",
+      "before": "Reconstructed mix -20.1 LUFS, -4.3 dBTP",
+      "after": "-14.3 LUFS, -1.1 dBTP",
+      "rootCause": "Narration clips were below programme loudness target",
+      "fix": "Normalized 22 WAV clips with exact sample counts retained, refreshed audioHash and TS mirror",
+      "retest": "audio-measurements.json; normalized sample-count validation; perceptual listening and exact graph mix acceptance remain blocked"
+    },
+    {
+      "id": "V42-002",
+      "criteria": [
+        "V03"
+      ],
+      "priority": "P1",
+      "status": "FIXED_TARGETED_SCOPE",
+      "scene": "c03_04_read_and_reason",
+      "frame": 7779,
+      "rootCause": "Essential invoice/calendar facts used 26-28px text",
+      "fix": "48px essential host figures, 40px returned amount, larger source labels and payment warning",
+      "retest": "360px final images in both browsers: Invoice #4092 $2,400; Fri14:00-14:30 Europe/London read back. Full V03 remains BLOCKED."
+    },
+    {
+      "id": "V42-003",
+      "criteria": [
+        "N02"
+      ],
+      "priority": "P1",
+      "status": "FIXED",
+      "scene": "p02_answer",
+      "frame": 603,
+      "rootCause": "MCP acronym never expanded in clean narration or visuals",
+      "fix": "Official expansion added as short stage anchor; narration preserved",
+      "retest": "Final prologue screenshots in both browsers"
+    },
+    {
+      "id": "V42-004",
+      "criteria": [
+        "S04"
+      ],
+      "priority": "P2",
+      "status": "FIXED_EXPORT_WRAPPING_REVIEW_OPEN",
+      "rootCause": "Exporter wrote every caption as one long line",
+      "fix": "Balanced two-line wrapping without word/timestamp changes",
+      "retest": "128 cues parse; 29 readability/timing flags still require perceptual review"
+    },
+    {
+      "id": "V42-005",
+      "criteria": [
+        "V01"
+      ],
+      "priority": "P1",
+      "status": "FIXED_TARGETED_SCOPE",
+      "rootCause": "Chapter header centered layout put eyebrow glyph bounds near y44.3",
+      "fix": "Header top54 height98; explicit eyebrow top2 and headline top34/54px with lineHeight1",
+      "retest": "Final dual-browser text safe bounds; full V01 pixel scope remains BLOCKED"
+    },
+    {
+      "id": "V42-006",
+      "criteria": [
+        "C05",
+        "T07"
+      ],
+      "priority": "P1",
+      "status": "FIXED",
+      "scene": "c01_01_integrations",
+      "frame": 1089,
+      "rootCause": "Animated revealed-link count was interpolated into a complete multiplication equation",
+      "fix": "Partial state now BRIDGES SHOWN: n/20; complete equation appears only at20",
+      "evidence": "counter-regression.json; counter-chromium-1089.png; counter-chrome-1089.png"
+    },
+    {
+      "id": "V42-B01",
+      "criteria": [
+        "A01",
+        "A02",
+        "A03",
+        "A05",
+        "A06",
+        "A07",
+        "C04",
+        "M03",
+        "S02",
+        "S03",
+        "S06"
+      ],
+      "priority": "P1",
+      "status": "BLOCKED",
+      "rootCause": "No audio audition/input interface in this session",
+      "completion": "Owner/authorized listener must watch/listen to current entire578.8s preview, check pronunciations, amount, duplicates, clip joins, masking, silence flags and separate SRT alignment. Record reviewer, date, exact revision, setup, findings; never substitute meters."
+    },
+    {
+      "id": "V42-B02",
+      "criteria": [
+        "M06",
+        "N01",
+        "N06",
+        "V03",
+        "V05"
+      ],
+      "priority": "P1",
+      "status": "BLOCKED",
+      "rootCause": "Static image inspection and browser automation provide sampled evidence, not a complete real-time perceptual watch/readback/contrast survey",
+      "completion": "Complete full continuous current preview watch in both browsers, no-pause360/390px readback of all required labels, composited contrast/overlay/flash checks. Captured-but-unopened stills are not inspected."
+    },
+    {
+      "id": "V42-B03",
+      "criteria": [
+        "E02",
+        "S03",
+        "S05"
+      ],
+      "priority": "P1",
+      "status": "BLOCKED",
+      "rootCause": "Producer handoff/lock manifest, original raw word events and standalone caption contract absent",
+      "completion": "Owner transfer resolves write authority, but not evidence provenance. Supply/recover original word events or verify against actual waveform/listening; clarify standalone caption delivery before full acceptance."
+    }
+  ],
+  "changedCandidateFiles": [
+    "public/video42/audio/c01_01_integrations.wav",
+    "public/video42/audio/c01_02_standard.wav",
+    "public/video42/audio/c02_01_host.wav",
+    "public/video42/audio/c02_02_servers.wav",
+    "public/video42/audio/c02_03_transport.wav",
+    "public/video42/audio/c03_01_discover.wav",
+    "public/video42/audio/c03_02_select.wav",
+    "public/video42/audio/c03_03_parallel_reads.wav",
+    "public/video42/audio/c03_04_read_and_reason.wav",
+    "public/video42/audio/c03_05_prepare_draft.wav",
+    "public/video42/audio/c03_06_answer.wav",
+    "public/video42/audio/c04_01_tools.wav",
+    "public/video42/audio/c04_02_resources.wav",
+    "public/video42/audio/c04_03_prompts.wav",
+    "public/video42/audio/c05_01_approval.wav",
+    "public/video42/audio/c05_02_authorization.wav",
+    "public/video42/audio/c05_03_limits.wav",
+    "public/video42/audio/c06_01_recap.wav",
+    "public/video42/audio/c06_02_resources.wav",
+    "public/video42/audio/c06_03_next.wav",
+    "public/video42/audio/p01_task.wav",
+    "public/video42/audio/p02_answer.wav",
+    "public/video42/manifest.json",
+    "src/components/video42/SceneFrame.tsx",
+    "src/data/video42Manifest.ts",
+    "src/scenes/video42/Chapter01_SharedStandard.tsx",
+    "src/scenes/video42/Chapter03_RequestTrace.tsx",
+    "src/scenes/video42/Prologue_Question.tsx"
+  ],
+  "deferred": [
+    "P",
+    "R"
+  ],
+  "renderAuthorized": false,
+  "publishAuthorized": false,
+  "capabilities": {
+    "source": true,
+    "officialWebSources": true,
+    "stillInspection": true,
+    "browserAutomation": true,
+    "fullContinuousPerceptualWatch": false,
+    "audition": false
+  },
+  "ownership": "Frozen with Agent02 pending missing acceptance evidence; Agent01 remains inactive. No automatic production resumption.",
+  "browserFinalFocusedSummary": {
+    "frozen-chromium": {
+      "automatedPassed": true,
+      "samples": 26,
+      "eyebrowYMin": 54.03,
+      "sourceMatchesFinal": true,
+      "boundsWithinCriticalSafe": true,
+      "visualAcceptance": "BLOCKED remaining perceptual checks"
+    },
+    "frozen-chrome": {
+      "automatedPassed": true,
+      "samples": 26,
+      "eyebrowYMin": 54.2,
+      "sourceMatchesFinal": true,
+      "boundsWithinCriticalSafe": true,
+      "visualAcceptance": "BLOCKED remaining perceptual checks"
+    }
+  },
+  "evidenceStaleness": [
+    "final-chromium/final-chrome are failed first header attempt, never acceptance evidence",
+    "accepted-header-* ran across the counter edit and are stale identity evidence",
+    "frozen-* source maps match final fingerprint; prior stage/audio evidence reused only for unchanged dependencies"
+  ],
+  "ownerApproval": {
+    "date": "2026-12-06 Asia/Saigon",
+    "revision": "ee9dee545bba7ddae04c6e69786fd376f3f197db92bdd00aeb6c6c4fb6ba75d1",
+    "approved": [
+      "Continuous audiovisual playback",
+      "Audio quality",
+      "Mobile readability"
+    ],
+    "renderAuthorized": true,
+    "publishAuthorized": false
+  },
+  "currentAssessment": {
+    "revision": "ee9dee545bba7ddae04c6e69786fd376f3f197db92bdd00aeb6c6c4fb6ba75d1",
+    "mode": "PREVIEW_QA",
+    "automatedStatus": "PASS",
+    "reuseEvidence": true,
+    "ownerApprovedPerceptualGates": [
+      "Continuous audiovisual playback",
+      "Audio quality",
+      "Mobile readability"
+    ],
+    "unresolved": [
+      "Original WordBoundary event provenance unavailable",
+      "Separate SRT perceptual alignment was not specifically included in recorded approval"
+    ],
+    "verdict": "OWNER_ACCEPTED_WITH_EXCEPTIONS",
+    "renderAuthorized": true,
+    "publishAuthorized": false
+  }
+}

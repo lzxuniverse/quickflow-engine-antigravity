@@ -1,0 +1,20 @@
+import {chromium} from 'playwright';
+import {mkdir, writeFile} from 'node:fs/promises';
+await mkdir('out/qa-video42', {recursive:true});
+const browser = await chromium.launch({headless:true});
+const page = await browser.newPage({viewport:{width:1600,height:1100}});
+await page.addInitScript(() => {
+  window.__qaTools = {};
+  Object.defineProperty(document, 'modelContext', {configurable:true, value:{registerTool(tool) {window.__qaTools[tool.name]=tool; return Promise.resolve();}}});
+});
+page.on('pageerror', e=>console.log('PAGE ERROR',e.message));
+await page.goto('http://localhost:3000/Video42-FullMaster', {waitUntil:'networkidle',timeout:60000});
+await page.waitForFunction(()=>window.__qaTools?.seek_to_frame);
+console.log(await page.evaluate(()=>({tools:Object.keys(window.__qaTools),inputs:[...document.querySelectorAll('input')].map(x=>({type:x.type,value:x.value,aria:x.getAttribute('aria-label')})),globals:Object.keys(window).filter(x=>/remotion/.test(x))})));
+console.log(await page.evaluate(()=>window.__qaTools.get_playback_state.execute({})));
+await page.evaluate(()=>window.__qaTools.seek_to_frame.execute({frame:400}));
+await page.waitForTimeout(350);
+await page.screenshot({path:'out/qa-video42/studio.png'});
+await writeFile('out/qa-video42/dom.html',await page.content());
+console.log(await page.evaluate(()=>[...document.querySelectorAll('div')].filter(el=>el.style.width==='1920px'&&el.style.height==='1080px').map(el=>({class:el.className,parent:el.parentElement.outerHTML.slice(0,350),text:el.innerText.slice(0,200)}))));
+await browser.close();

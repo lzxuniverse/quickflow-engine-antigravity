@@ -1,0 +1,29 @@
+{
+  "episode": "Video1",
+  "episodeNumber": 1,
+  "title": "How Booking Systems Prevent Double Bookings",
+  "playlist": "Billion-Dollar Systems Under the Hood",
+  "centralQuestion": "What happens when two people try to book the exact same room at the exact same time?",
+  "answer": "Booking systems prevent double bookings by letting one source of truth serialize competing writes—using database locks, version checks, or constraints—while temporary holds and idempotency keys handle slow checkouts and retries.",
+  "audience": "Curious international mass-tech viewers",
+  "format": "conceptual_explainer",
+  "scope": "Race conditions, pessimistic row locks, optimistic version checks, database exclusion constraints, temporary TTL holds, and idempotency keys using a synthetic Room 402 booking scenario",
+  "nonGoals": [
+    "Proprietary production internals of specific travel companies",
+    "Live production database benchmarking",
+    "Multi-region consensus protocol implementation tutorial"
+  ],
+  "composition": "Video1-FullMaster",
+  "preview": "http://localhost:3000/Video1-FullMaster",
+  "mode": "PREVIEW_QA",
+  "profile": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "audioLUFS": [-15, -13],
+    "truePeakMax": -1,
+    "newBodyMin": 24
+  },
+  "render": false,
+  "publish": false
+}

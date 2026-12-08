@@ -1,0 +1,91 @@
+1
+00:00:00,300 --> 00:00:03,225
+So what stops an assistant
+from sending the wrong message?
+
+2
+00:00:04,088 --> 00:00:09,650
+A well-designed app combines limited permissions,
+server-side checks, and approval policies.
+
+3
+00:00:10,512 --> 00:00:15,587
+In our example, sending requires a separate
+review of the destination and exact text.
+
+4
+00:00:16,450 --> 00:00:20,325
+That is an application rule,
+not a universal MCP pop-up.
+
+5
+00:00:21,188 --> 00:00:26,850
+MCP also supports elicitation: a server
+can request more user input, such as
+
+6
+00:00:26,863 --> 00:00:29,512
+which folder to use, when
+the client supports it.
+
+7
+00:00:30,967 --> 00:00:36,467
+For protected remote servers, MCP defines
+an OAuth-based authorization framework.
+
+8
+00:00:37,330 --> 00:00:41,155
+Think of an access token as a limited
+keycard intended for a particular
+
+9
+00:00:41,167 --> 00:00:46,980
+server, with allowed scopes. The server
+must check it. Its separate permission
+
+10
+00:00:46,992 --> 00:00:52,142
+to reach Google Drive is another boundary.
+The exact limits depend on the service
+
+11
+00:00:52,155 --> 00:00:57,442
+and setup. Connecting through MCP does
+not automatically restrict every tool
+
+12
+00:00:57,454 --> 00:01:00,230
+to one folder or make
+every integration safe.
+
+13
+00:01:01,567 --> 00:01:02,955
+There is one more boundary:
+
+14
+00:01:03,217 --> 00:01:08,405
+correctness. A connected tool can return
+incomplete information, a document
+
+15
+00:01:08,417 --> 00:01:12,792
+can contain misleading instructions, and
+a model can still choose the wrong action.
+
+16
+00:01:13,655 --> 00:01:18,742
+Treat tool output as information to evaluate,
+not as authority to override your request.
+
+17
+00:01:19,604 --> 00:01:22,392
+MCP makes the connection more consistent.
+
+18
+00:01:23,255 --> 00:01:27,905
+Good tool design, permissions, and review
+determine how useful and dependable
+
+19
+00:01:27,917 --> 00:01:29,555
+the complete system becomes.

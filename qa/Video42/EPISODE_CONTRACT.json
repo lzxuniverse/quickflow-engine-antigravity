@@ -1,0 +1,41 @@
+{
+  "episode": "Video42",
+  "title": "What Does MCP Actually Do?",
+  "titleSource": "Current manifest; no separate owner lock supplied",
+  "centralQuestion": "What does MCP actually do?",
+  "answer": "It standardizes capability discovery and access; the application coordinates decisions and the underlying software performs the work.",
+  "audience": "Curious international mass-tech beginners",
+  "format": "conceptual_explainer",
+  "scope": "Host/client/server, transport, one synthetic invoice/calendar/draft request, primitives and permission boundaries",
+  "nonGoals": [
+    "Real Google/Slack integration execution",
+    "Wire-level SDK tutorial",
+    "Security guarantee"
+  ],
+  "composition": "Video42-FullMaster",
+  "preview": "http://localhost:3000/Video42-FullMaster",
+  "mode": "PREVIEW_QA",
+  "profile": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "frames": 17364,
+    "audioLUFS": [
+      -15,
+      -13
+    ],
+    "truePeakMax": -1,
+    "newBodyMin": 24
+  },
+  "baselineRevision": "ff3a949035385b1cf55069eb5a994f13cda2181b294b2a21ae7ba4eb0bde9b1c",
+  "preserve": [
+    "Narration",
+    "Material claims",
+    "Synthetic fixture data",
+    "Approved palette",
+    "Existing production infrastructure",
+    "Unrelated compositions"
+  ],
+  "render": false,
+  "publish": false
+}

@@ -1,0 +1,614 @@
+1
+00:00:00,267 --> 00:00:07,817
+One request. Three apps. How does an AI
+actually connect them? Imagine asking
+
+2
+00:00:07,829 --> 00:00:12,867
+it to find an invoice, check your calendar,
+and prepare a reminder draft—not sent.
+
+3
+00:00:13,729 --> 00:00:18,867
+Before MCP, those connections existed,
+just wired differently for every app.
+
+4
+00:00:20,200 --> 00:00:23,888
+MCP gives AI apps and tools
+a shared interface:
+
+5
+00:00:24,200 --> 00:00:26,925
+how to discover capabilities
+and request actions.
+
+6
+00:00:27,788 --> 00:00:29,438
+It does not decide what to do.
+
+7
+00:00:30,300 --> 00:00:34,950
+Your AI app still coordinates decisions
+and enforces its configured policies.
+
+8
+00:00:36,600 --> 00:00:39,575
+Imagine four AI apps and five services.
+
+9
+00:00:40,438 --> 00:00:45,125
+If every pair needs its own integration,
+that is twenty bridges to build and maintain.
+
+10
+00:00:45,988 --> 00:00:48,838
+Add another AI app,
+and you need five more.
+
+11
+00:00:49,700 --> 00:00:53,438
+Change one service, and several
+integrations may need updating.
+
+12
+00:00:54,300 --> 00:00:57,037
+Copying information by
+hand is one workaround.
+
+13
+00:00:57,900 --> 00:01:02,812
+Custom connectors are another. Neither
+automatically gives the whole ecosystem
+
+14
+00:01:02,825 --> 00:01:04,125
+one shared language.
+
+15
+00:01:05,400 --> 00:01:10,662
+Each AI app implements the client side,
+and each service exposes a compatible server.
+
+16
+00:01:11,525 --> 00:01:14,350
+One AI app can reach all five servers.
+
+17
+00:01:15,212 --> 00:01:19,175
+Then a second app reuses those
+exact same server implementations.
+
+18
+00:01:20,038 --> 00:01:24,388
+Think of USB-C: matching
+interfaces, not one central machine.
+
+19
+00:01:25,250 --> 00:01:27,750
+There is no mandatory MCP cloud.
+
+20
+00:01:29,433 --> 00:01:31,920
+The host is the AI application you use:
+
+21
+00:01:32,170 --> 00:01:35,683
+a chat app, an assistant,
+or an AI workspace.
+
+22
+00:01:36,546 --> 00:01:41,220
+It coordinates the model, the conversation,
+and access to connected services.
+
+23
+00:01:42,083 --> 00:01:46,158
+Inside it, MCP clients handle
+communication with servers.
+
+24
+00:01:47,021 --> 00:01:48,958
+Each client talks to one server.
+
+25
+00:01:49,821 --> 00:01:54,496
+Think of the client as the connection
+component, not a second AI making decisions.
+
+26
+00:01:55,900 --> 00:02:00,150
+An MCP server exposes capabilities
+through that shared interface.
+
+27
+00:02:01,013 --> 00:02:03,813
+Behind it, ordinary software
+still does the work:
+
+28
+00:02:04,125 --> 00:02:08,412
+searching files, checking schedules,
+or calling an existing API.
+
+29
+00:02:09,275 --> 00:02:12,213
+One server might connect
+to one service or several.
+
+30
+00:02:13,075 --> 00:02:16,962
+MCP is not the agent choosing
+a plan, and it does not replace
+
+31
+00:02:16,975 --> 00:02:18,875
+the systems your apps already use.
+
+32
+00:02:20,267 --> 00:02:24,154
+The requests use a structured
+message format called JSON-RPC.
+
+33
+00:02:25,017 --> 00:02:29,430
+The connection can use local process
+pipes, called standard input and output,
+
+34
+00:02:29,679 --> 00:02:32,329
+or Streamable HTTP over a network.
+
+35
+00:02:33,192 --> 00:02:38,179
+That describes how the app reaches the MCP
+server, not where all the data must live.
+
+36
+00:02:39,042 --> 00:02:41,767
+A local server can still
+call a cloud service.
+
+37
+00:02:42,629 --> 00:02:45,967
+The useful idea is consistency
+across those connections.
+
+38
+00:02:47,733 --> 00:02:51,933
+Here is our example: “Find the Acme
+invoice in my demo folder, check
+
+39
+00:02:51,945 --> 00:02:56,633
+for a thirty-minute opening on Friday afternoon,
+and prepare a Slack reminder for review.”
+
+40
+00:02:57,508 --> 00:02:59,883
+Assume the services are already connected.
+
+41
+00:03:00,746 --> 00:03:04,795
+The app can request their tool lists,
+which describe what each tool does
+
+42
+00:03:04,808 --> 00:03:06,270
+and the inputs it expects.
+
+43
+00:03:07,133 --> 00:03:11,483
+That gives the model a menu of available
+actions, not unlimited access.
+
+44
+00:03:12,933 --> 00:03:15,370
+The model proposes
+two independent actions:
+
+45
+00:03:15,670 --> 00:03:17,733
+find the invoice and check the calendar.
+
+46
+00:03:18,596 --> 00:03:24,233
+The application applies its policies, then its
+clients send the corresponding MCP requests.
+
+47
+00:03:25,095 --> 00:03:28,583
+Notice the split: the model
+chooses the tool and its arguments;
+
+48
+00:03:28,808 --> 00:03:31,045
+the client handles the protocol message.
+
+49
+00:03:31,908 --> 00:03:37,258
+The draft must wait. It needs the invoice
+details and the calendar result first.
+
+50
+00:03:38,700 --> 00:03:42,762
+The file server checks the permitted
+folder and searches its backing service.
+
+51
+00:03:43,625 --> 00:03:45,775
+It returns a matching file reference.
+
+52
+00:03:46,637 --> 00:03:51,238
+Meanwhile, the calendar server retrieves
+the requested afternoon’s events in the user’s
+
+53
+00:03:51,250 --> 00:03:54,825
+time zone. These jobs
+can happen in parallel.
+
+54
+00:03:55,687 --> 00:03:59,238
+But finding a filename is not the same
+as reading an invoice, and
+
+55
+00:03:59,250 --> 00:04:02,225
+an empty-looking calendar is
+not permission to book anything.
+
+56
+00:04:03,733 --> 00:04:07,158
+Back in the host, the model
+asks to read the matching file.
+
+57
+00:04:08,021 --> 00:04:10,383
+A second tool call returns its contents:
+
+58
+00:04:10,658 --> 00:04:14,245
+invoice forty ninety-two,
+for two thousand four hundred dollars.
+
+59
+00:04:15,108 --> 00:04:19,521
+Separately, the app interprets the calendar
+events and identifies a thirty-minute
+
+60
+00:04:19,533 --> 00:04:24,071
+opening at two PM. We now have
+enough information for a draft.
+
+61
+00:04:24,933 --> 00:04:27,958
+We have not checked whether
+the invoice has actually been paid.
+
+62
+00:04:29,400 --> 00:04:33,887
+Only now does the app request a reminder
+draft, using those returned details.
+
+63
+00:04:34,750 --> 00:04:38,400
+In this example, a custom draft
+tool saves text for review;
+
+64
+00:04:38,738 --> 00:04:40,238
+it does not post to Slack.
+
+65
+00:04:41,100 --> 00:04:44,975
+Its response comes back through
+the client, just like the earlier results.
+
+66
+00:04:45,838 --> 00:04:48,988
+Creating a draft and sending
+a message are separate actions.
+
+67
+00:04:49,850 --> 00:04:54,238
+The tool’s actual implementation determines
+what happens, not its friendly name.
+
+68
+00:04:55,667 --> 00:04:59,854
+The app passes the returned results to
+the model, which summarizes them for you:
+
+69
+00:05:00,179 --> 00:05:04,317
+“I found the Acme invoice
+for twenty-four hundred dollars, identified a Friday
+
+70
+00:05:04,329 --> 00:05:06,667
+opening, and prepared
+your reminder draft.”
+
+71
+00:05:07,530 --> 00:05:08,842
+This is the complete loop:
+
+72
+00:05:09,104 --> 00:05:13,629
+discover, choose, call, return,
+then decide what comes next.
+
+73
+00:05:14,492 --> 00:05:19,980
+MCP carries the exchange. It does
+not guarantee that a source is accurate
+
+74
+00:05:19,992 --> 00:05:22,005
+or that the model interprets it correctly.
+
+75
+00:05:24,033 --> 00:05:28,271
+We have followed tools: functions that
+do something, such as searching files
+
+76
+00:05:28,283 --> 00:05:33,095
+or preparing a draft. Tools are described
+as model-controlled because the model
+
+77
+00:05:33,108 --> 00:05:35,196
+can select them while
+handling your request.
+
+78
+00:05:36,058 --> 00:05:38,296
+That does not mean unrestricted authority.
+
+79
+00:05:39,158 --> 00:05:43,395
+The host’s policies and the server’s
+permissions still apply, and some tools
+
+80
+00:05:43,408 --> 00:05:45,796
+only read information
+while others can change it.
+
+81
+00:05:47,167 --> 00:05:52,379
+Resources provide context: a document,
+a database schema, or other information
+
+82
+00:05:52,392 --> 00:05:57,280
+exposed by a server. The host decides
+how to make that context available,
+
+83
+00:05:57,567 --> 00:06:00,692
+sometimes through user selection
+and sometimes automatically.
+
+84
+00:06:01,555 --> 00:06:05,392
+Unlike a tool call, the focus is
+the information being supplied.
+
+85
+00:06:06,255 --> 00:06:10,617
+A resource is not automatically current,
+trustworthy, or safe to share just
+
+86
+00:06:10,629 --> 00:06:11,954
+because it is read-only.
+
+87
+00:06:13,233 --> 00:06:16,421
+Prompts are reusable instruction
+templates offered by a server.
+
+88
+00:06:17,283 --> 00:06:22,221
+You might choose “Review an invoice” rather
+than writing the same instructions every time.
+
+89
+00:06:23,083 --> 00:06:25,858
+That is why prompts are
+described as user-controlled.
+
+90
+00:06:26,721 --> 00:06:30,033
+Selecting one supplies
+guidance to the AI application.
+
+91
+00:06:30,895 --> 00:06:33,871
+It does not magically execute
+a guaranteed workflow.
+
+92
+00:06:34,733 --> 00:06:38,458
+Tools, resources, and prompts
+are supported capabilities;
+
+93
+00:06:38,770 --> 00:06:41,583
+not every server or app exposes all three.
+
+94
+00:06:43,367 --> 00:06:46,292
+So what stops an assistant
+from sending the wrong message?
+
+95
+00:06:47,155 --> 00:06:52,717
+A well-designed app combines limited permissions,
+server-side checks, and approval policies.
+
+96
+00:06:53,579 --> 00:06:58,654
+In our example, sending requires a separate
+review of the destination and exact text.
+
+97
+00:06:59,517 --> 00:07:03,392
+That is an application rule,
+not a universal MCP pop-up.
+
+98
+00:07:04,255 --> 00:07:09,917
+MCP also supports elicitation: a server
+can request more user input, such as
+
+99
+00:07:09,930 --> 00:07:12,579
+which folder to use, when
+the client supports it.
+
+100
+00:07:14,033 --> 00:07:19,533
+For protected remote servers, MCP defines
+an OAuth-based authorization framework.
+
+101
+00:07:20,396 --> 00:07:24,221
+Think of an access token as a limited
+keycard intended for a particular
+
+102
+00:07:24,233 --> 00:07:30,046
+server, with allowed scopes. The server
+must check it. Its separate permission
+
+103
+00:07:30,058 --> 00:07:35,208
+to reach Google Drive is another boundary.
+The exact limits depend on the service
+
+104
+00:07:35,221 --> 00:07:40,508
+and setup. Connecting through MCP does
+not automatically restrict every tool
+
+105
+00:07:40,520 --> 00:07:43,296
+to one folder or make
+every integration safe.
+
+106
+00:07:44,633 --> 00:07:46,021
+There is one more boundary:
+
+107
+00:07:46,283 --> 00:07:51,471
+correctness. A connected tool can return
+incomplete information, a document
+
+108
+00:07:51,483 --> 00:07:55,858
+can contain misleading instructions, and
+a model can still choose the wrong action.
+
+109
+00:07:56,721 --> 00:08:01,808
+Treat tool output as information to evaluate,
+not as authority to override your request.
+
+110
+00:08:02,670 --> 00:08:05,458
+MCP makes the connection more consistent.
+
+111
+00:08:06,321 --> 00:08:10,971
+Good tool design, permissions, and review
+determine how useful and dependable
+
+112
+00:08:10,983 --> 00:08:12,621
+the complete system becomes.
+
+113
+00:08:14,333 --> 00:08:21,133
+So what does MCP actually do? MCP
+standardizes how AI applications discover and
+
+114
+00:08:21,145 --> 00:08:27,508
+access tools, context, and prompt templates.
+The AI application still decides how
+
+115
+00:08:27,520 --> 00:08:33,083
+to use them, under its policies and permissions.
+The underlying tools and services
+
+116
+00:08:33,096 --> 00:08:40,783
+execute the work and return results. MCP is neither
+the brain nor a guarantee—it is the shared interface.
+
+117
+00:08:42,100 --> 00:08:46,162
+If you want to try it, start with
+read-only access and sample files.
+
+118
+00:08:47,025 --> 00:08:50,450
+Limit what is connected, and review
+changes before they happen.
+
+119
+00:08:51,312 --> 00:08:53,688
+I have included two blueprints
+in the description:
+
+120
+00:08:54,000 --> 00:08:58,750
+a starter instruction for everyday users,
+and a local test-server brief for builders.
+
+121
+00:08:59,613 --> 00:09:02,675
+They are starting points,
+not security guarantees.
+
+122
+00:09:03,538 --> 00:09:06,587
+Your app and server must
+enforce the real restrictions.
+
+123
+00:09:08,133 --> 00:09:10,571
+But a shared interface
+creates another challenge:
+
+124
+00:09:10,833 --> 00:09:12,758
+choosing between everything it connects.
+
+125
+00:09:13,621 --> 00:09:17,495
+When several tools sound almost
+the same, how does an AI know which
+
+126
+00:09:17,508 --> 00:09:21,645
+one to use? In the next video,
+we will trace a wrong tool
+
+127
+00:09:21,658 --> 00:09:23,920
+choice and the designs
+that can help prevent it.
+
+128
+00:09:24,783 --> 00:09:28,433
+Subscribe if you want to see that
+decision happen, step by step.

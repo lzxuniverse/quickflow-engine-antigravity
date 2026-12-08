@@ -1,0 +1,54 @@
+{
+  "rounding": "Math.round(leadInSec*fps), matching SceneFrame; measured segment seconds retained",
+  "chapters": [
+    {
+      "chapter": "PROLOGUE",
+      "path": "out\\Video42-Prologue-Captions.en.srt",
+      "cues": 7,
+      "globalOffsetFrames": 0,
+      "sha256": "cea2fe4cebaac0c824bfe28ec76f382b2d71bd58caedcdd34a42ca71fb724bf7"
+    },
+    {
+      "chapter": "CHAPTER 01",
+      "path": "out\\Video42-Chapter01-Captions.en.srt",
+      "cues": 12,
+      "globalOffsetFrames": 1089,
+      "sha256": "80555761edd474fa8756ca6900ca4b0182535477641b2c849e01929942a48733"
+    },
+    {
+      "chapter": "CHAPTER 02",
+      "path": "out\\Video42-Chapter02-Captions.en.srt",
+      "cues": 18,
+      "globalOffsetFrames": 2674,
+      "sha256": "6c387b9c1c4802c2e2eaefc3f22284f1d1e0c8f9b9b10fa0890c44e51171254d"
+    },
+    {
+      "chapter": "CHAPTER 03",
+      "path": "out\\Video42-Chapter03-Captions.en.srt",
+      "cues": 37,
+      "globalOffsetFrames": 5023,
+      "sha256": "943d08797bf334e5143afe88adfa35c1257e1eb3fc7ef89a253623c557252ad0"
+    },
+    {
+      "chapter": "CHAPTER 04",
+      "path": "out\\Video42-Chapter04-Captions.en.srt",
+      "cues": 19,
+      "globalOffsetFrames": 9712,
+      "sha256": "8d488342ee2971decb0ed3186e34532d31964f4d00220299456e38ac329a4d7d"
+    },
+    {
+      "chapter": "CHAPTER 05",
+      "path": "out\\Video42-Chapter05-Captions.en.srt",
+      "cues": 19,
+      "globalOffsetFrames": 12092,
+      "sha256": "0915a0e13ac4cd4a2b5ad9c2ba2d2f92effdd7df0bc43055763ebb64f10c0e3a"
+    },
+    {
+      "chapter": "CHAPTER 06",
+      "path": "out\\Video42-Chapter06-Captions.en.srt",
+      "cues": 16,
+      "globalOffsetFrames": 14821,
+      "sha256": "7a6ec1519e74272dee5dac75d0b45583d593ee7b55161db1a3785b6fac2a105b"
+    }
+  ]
+}

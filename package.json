@@ -1,0 +1,27 @@
+{
+  "name": "quickflow-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "remotion studio src/index.ts --port=3000",
+    "qa": "node scripts/qa.mjs",
+    "render": "node scripts/render.mjs",
+    "qa:video42": "node scripts/archive/video42/qa_video42_browser.mjs latest",
+    "postinstall": "node scripts/ensure_renderer_guard.cjs",
+    "build": "remotion render src/index.ts Video42-FullMaster out/Video42-FullMaster.mp4"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@remotion/cli": "4.0.547",
+    "@types/react": "19.3.3",
+    "playwright": "1.65.2",
+    "typescript": "^5.4.5"
+  },
+  "overrides": {
+    "ws": "8.23.1"
+  }
+}

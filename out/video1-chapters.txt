@@ -1,0 +1,7 @@
+00:00 PROLOGUE • Two Clicks. One Room.
+00:47 CHAPTER 01 • Why both customers think the room is free
+02:05 CHAPTER 02 • Alternative 1: Letting one customer go first
+03:31 CHAPTER 03 • Alternative 2: Catching conflicts at save time
+04:54 CHAPTER 04 • The database's final line of defense
+06:22 CHAPTER 05 • Handling real-world checkouts, retries and failures
+08:10 CHAPTER 06 • The complete architecture & final outcome

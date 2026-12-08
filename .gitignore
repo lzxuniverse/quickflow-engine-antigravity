@@ -1,0 +1,43 @@
+# Dependencies & caches
+node_modules/
+.tools/
+.remotion/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# Secrets / environment
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+
+# Generated renders, QA evidence & render status
+out/*.mp4
+out/*.mov
+out/*.webm
+out/qa/
+out/qa-*/
+out/qa-smoke/
+out/render/
+
+# Temporary QA evidence & dumps (preserve episode governance records in qa/Video*/)
+qa/*/*/
+qa/**/*.wav
+qa/**/*.png
+qa/**/*.log
+qa/**/candidate-changes.diff
+qa/**/timing-exit.txt
+qa/**/typescript-exit.txt
+
+# Generated episode narration audio (must be backed up externally; manifests preserved)
+public/*/audio/*.wav
+public/*/audio/raw/
+archive/legacy-demo/audio/*.wav
+archive/legacy-demo/audio/*.mp3

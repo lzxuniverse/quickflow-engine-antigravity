@@ -1,0 +1,123 @@
+[
+  {
+    "id": "V42-001",
+    "criteria": [
+      "A04"
+    ],
+    "priority": "P1",
+    "status": "FIX_IMPLEMENTED_MEASURED_PREVIEW",
+    "before": "Reconstructed mix -20.1 LUFS, -4.3 dBTP",
+    "after": "-14.3 LUFS, -1.1 dBTP",
+    "rootCause": "Narration clips were below programme loudness target",
+    "fix": "Normalized 22 WAV clips with exact sample counts retained, refreshed audioHash and TS mirror",
+    "retest": "audio-measurements.json; normalized sample-count validation; perceptual listening and exact graph mix acceptance remain blocked"
+  },
+  {
+    "id": "V42-002",
+    "criteria": [
+      "V03"
+    ],
+    "priority": "P1",
+    "status": "FIXED_TARGETED_SCOPE",
+    "scene": "c03_04_read_and_reason",
+    "frame": 7779,
+    "rootCause": "Essential invoice/calendar facts used 26-28px text",
+    "fix": "48px essential host figures, 40px returned amount, larger source labels and payment warning",
+    "retest": "360px final images in both browsers: Invoice #4092 $2,400; Fri14:00-14:30 Europe/London read back. Full V03 remains BLOCKED."
+  },
+  {
+    "id": "V42-003",
+    "criteria": [
+      "N02"
+    ],
+    "priority": "P1",
+    "status": "FIXED",
+    "scene": "p02_answer",
+    "frame": 603,
+    "rootCause": "MCP acronym never expanded in clean narration or visuals",
+    "fix": "Official expansion added as short stage anchor; narration preserved",
+    "retest": "Final prologue screenshots in both browsers"
+  },
+  {
+    "id": "V42-004",
+    "criteria": [
+      "S04"
+    ],
+    "priority": "P2",
+    "status": "FIXED_EXPORT_WRAPPING_REVIEW_OPEN",
+    "rootCause": "Exporter wrote every caption as one long line",
+    "fix": "Balanced two-line wrapping without word/timestamp changes",
+    "retest": "128 cues parse; 29 readability/timing flags still require perceptual review"
+  },
+  {
+    "id": "V42-005",
+    "criteria": [
+      "V01"
+    ],
+    "priority": "P1",
+    "status": "FIXED_TARGETED_SCOPE",
+    "rootCause": "Chapter header centered layout put eyebrow glyph bounds near y44.3",
+    "fix": "Header top54 height98; explicit eyebrow top2 and headline top34/54px with lineHeight1",
+    "retest": "Final dual-browser text safe bounds; full V01 pixel scope remains BLOCKED"
+  },
+  {
+    "id": "V42-006",
+    "criteria": [
+      "C05",
+      "T07"
+    ],
+    "priority": "P1",
+    "status": "FIXED",
+    "scene": "c01_01_integrations",
+    "frame": 1089,
+    "rootCause": "Animated revealed-link count was interpolated into a complete multiplication equation",
+    "fix": "Partial state now BRIDGES SHOWN: n/20; complete equation appears only at20",
+    "evidence": "counter-regression.json; counter-chromium-1089.png; counter-chrome-1089.png"
+  },
+  {
+    "id": "V42-B01",
+    "criteria": [
+      "A01",
+      "A02",
+      "A03",
+      "A05",
+      "A06",
+      "A07",
+      "C04",
+      "M03",
+      "S02",
+      "S03",
+      "S06"
+    ],
+    "priority": "P1",
+    "status": "BLOCKED",
+    "rootCause": "No audio audition/input interface in this session",
+    "completion": "Owner/authorized listener must watch/listen to current entire578.8s preview, check pronunciations, amount, duplicates, clip joins, masking, silence flags and separate SRT alignment. Record reviewer, date, exact revision, setup, findings; never substitute meters."
+  },
+  {
+    "id": "V42-B02",
+    "criteria": [
+      "M06",
+      "N01",
+      "N06",
+      "V03",
+      "V05"
+    ],
+    "priority": "P1",
+    "status": "BLOCKED",
+    "rootCause": "Static image inspection and browser automation provide sampled evidence, not a complete real-time perceptual watch/readback/contrast survey",
+    "completion": "Complete full continuous current preview watch in both browsers, no-pause360/390px readback of all required labels, composited contrast/overlay/flash checks. Captured-but-unopened stills are not inspected."
+  },
+  {
+    "id": "V42-B03",
+    "criteria": [
+      "E02",
+      "S03",
+      "S05"
+    ],
+    "priority": "P1",
+    "status": "BLOCKED",
+    "rootCause": "Producer handoff/lock manifest, original raw word events and standalone caption contract absent",
+    "completion": "Owner transfer resolves write authority, but not evidence provenance. Supply/recover original word events or verify against actual waveform/listening; clarify standalone caption delivery before full acceptance."
+  }
+]

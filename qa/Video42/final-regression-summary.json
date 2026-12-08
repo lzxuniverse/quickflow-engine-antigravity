@@ -1,0 +1,18 @@
+{
+  "frozen-chromium": {
+    "automatedPassed": true,
+    "samples": 26,
+    "eyebrowYMin": 54.03,
+    "sourceMatchesFinal": true,
+    "boundsWithinCriticalSafe": true,
+    "visualAcceptance": "BLOCKED remaining perceptual checks"
+  },
+  "frozen-chrome": {
+    "automatedPassed": true,
+    "samples": 26,
+    "eyebrowYMin": 54.2,
+    "sourceMatchesFinal": true,
+    "boundsWithinCriticalSafe": true,
+    "visualAcceptance": "BLOCKED remaining perceptual checks"
+  }
+}

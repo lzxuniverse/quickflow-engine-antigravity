@@ -1,0 +1,14 @@
+{
+  "episode": "Video42",
+  "owner": "Executive Producer",
+  "authority": "Executive Producer QA request, 2026-12-06 Asia/Saigon; Agent 02 returned write ownership after fast QA",
+  "agent01": "No concurrent Agent01 writer observed; handback is to Executive Producer for review",
+  "observation": "Fast QA automated checks PASS for currentRevision aab9cba2d68e4615bb0df66494ae91cd0fd984b85dfd6b0ba89dd28d62a3df5a. Contact sheets inspected; no material defect found. Prior owner perceptual approval applies to ee9dee only and does not transfer to current revision. Perceptual audio and current-revision owner review remain pending. Render and publish not authorized by this QA request.",
+  "baseline": "ff3a949035385b1cf55069eb5a994f13cda2181b294b2a21ae7ba4eb0bde9b1c",
+  "lockedContentPolicy": "Preserve existing narration and material claims; no lock/approval manifest found, so treat those as protected pending sourced approval.",
+  "render": false,
+  "publish": false,
+  "currentRevision": "aab9cba2d68e4615bb0df66494ae91cd0fd984b85dfd6b0ba89dd28d62a3df5a",
+  "state": "OWNER_REVIEW_REQUIRED",
+  "agent02": "Fast QA complete; write ownership returned to Executive Producer for current-revision review"
+}

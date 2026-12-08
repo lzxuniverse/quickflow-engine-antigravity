@@ -1,0 +1,637 @@
+1
+00:00:00,267 --> 00:00:03,355
+Two people. One last hotel room.
+
+2
+00:00:04,217 --> 00:00:07,904
+Both tap Book at the exact same
+moment—and both screens say Confirmed.
+
+3
+00:00:07,917 --> 00:00:12,442
+Alice is on her phone,
+and Bob is on his laptop, both
+
+4
+00:00:12,679 --> 00:00:17,455
+reserving Room 402 at Hotel Horizon
+for June twelfth to fourteenth.
+
+5
+00:00:18,317 --> 00:00:21,942
+If the system lets both through,
+two guests arrive for one room,
+
+6
+00:00:22,205 --> 00:00:25,567
+risking refunds, compensation,
+and broken trust.
+
+7
+00:00:26,900 --> 00:00:30,162
+Here is the catch checking
+whether a room is free is never
+
+8
+00:00:30,175 --> 00:00:34,725
+enough to reserve it safely Separate
+servers can read the exact same
+
+9
+00:00:34,738 --> 00:00:39,600
+availability before either one saves
+a booking Let's trace how real booking
+
+10
+00:00:39,612 --> 00:00:45,450
+systems decide who wins and how they
+handle slow payments retries and timeouts
+
+11
+00:00:47,000 --> 00:00:51,762
+Suppose a simple booking app checks
+availability first then saves the reservation
+
+12
+00:00:52,625 --> 00:00:57,025
+Server A asks the database about
+Room 402 for Alice and reads that
+
+13
+00:00:57,037 --> 00:01:01,325
+it is free At the same instant
+Server B checks for Bob
+
+14
+00:01:01,338 --> 00:01:04,188
+and gets the exact same answer still free
+
+15
+00:01:05,400 --> 00:01:10,175
+Even a brief pause between checking
+and saving for example five milliseconds
+
+16
+00:01:10,188 --> 00:01:13,400
+while the app checks pricing
+or waits on a network call is
+
+17
+00:01:13,413 --> 00:01:18,087
+enough to break things During that
+tiny window the database has not
+
+18
+00:01:18,100 --> 00:01:21,975
+changed yet so both servers move
+ahead believing the room is theirs
+
+19
+00:01:23,300 --> 00:01:27,600
+Neither server knows the other
+one just checked Both send a save
+
+20
+00:01:27,612 --> 00:01:32,287
+request and the database records
+two bookings for the same room Two
+
+21
+00:01:32,300 --> 00:01:36,512
+individually reasonable steps combine
+into a broken outcome what engineers
+
+22
+00:01:36,525 --> 00:01:40,787
+call a race condition where operations
+race between checking a fact and acting
+
+23
+00:01:40,800 --> 00:01:41,238
+on it
+
+24
+00:01:42,467 --> 00:01:46,317
+You might assume wrapping both steps
+in a database transaction fixes this
+
+25
+00:01:46,329 --> 00:01:51,655
+automatically. In reality, it depends
+on the database engine and its isolation
+
+26
+00:01:51,667 --> 00:01:56,579
+settings. Under common defaults like
+Read Committed, ordinary availability
+
+27
+00:01:56,592 --> 00:02:00,542
+reads do not block competing writes—so
+until someone saves, both transactions
+
+28
+00:02:00,555 --> 00:02:03,530
+still see Room 402 as free.
+
+29
+00:02:05,067 --> 00:02:09,479
+One strategy is to lock Room 402's
+inventory row the moment someone
+
+30
+00:02:09,492 --> 00:02:14,992
+checks it When Alice's transaction reads
+that room record it asks the database
+
+31
+00:02:15,004 --> 00:02:19,554
+for an exclusive row lock Nobody
+else can modify or lock that
+
+32
+00:02:19,567 --> 00:02:24,104
+room row until Alice finishes a cautious
+approach engineers call pessimistic
+
+33
+00:02:24,117 --> 00:02:24,717
+locking
+
+34
+00:02:25,933 --> 00:02:28,221
+Think of it like
+a single-lane checkout line.
+
+35
+00:02:29,083 --> 00:02:33,258
+Bob's transaction has to wait behind
+Alice's lock instead of rushing ahead.
+
+36
+00:02:34,120 --> 00:02:38,320
+The moment Alice confirms her stay,
+the lock opens—Bob wakes up, sees
+
+37
+00:02:38,583 --> 00:02:43,470
+Room 402 is already taken,
+and receives a clean Sold Out message.
+
+38
+00:02:44,800 --> 00:02:48,475
+Upfront locking works well when many
+buyers compete for the same scarce
+
+39
+00:02:48,488 --> 00:02:51,475
+room, because losers do
+not waste work retrying.
+
+40
+00:02:52,338 --> 00:02:56,100
+Under heavy traffic, though,
+waiting lines can slow throughput.
+
+41
+00:02:56,962 --> 00:03:02,225
+In a separate hypothetical two-room
+case—say Alice locks Room 402 then asks
+
+42
+00:03:02,238 --> 00:03:06,812
+for Room 403 while Bob does
+the reverse—both freeze in a deadlock
+
+43
+00:03:06,825 --> 00:03:08,400
+until the database aborts one.
+
+44
+00:03:09,733 --> 00:03:15,545
+To avoid long waits databases offer
+faster lock options One option fails
+
+45
+00:03:15,558 --> 00:03:20,071
+immediately if a row is locked
+instead of making Bob wait Another
+
+46
+00:03:20,233 --> 00:03:24,795
+called Skip Locked lets Bob jump
+past locked Room 402 to an open
+
+47
+00:03:24,808 --> 00:03:29,933
+Room 403 useful only when equivalent
+rooms exist that still match his dates
+
+48
+00:03:31,500 --> 00:03:35,588
+An alternative strategy assumes collisions
+are rare and skips upfront locks
+
+49
+00:03:35,600 --> 00:03:40,662
+completely Instead of blocking Bob
+the database attaches a version number
+
+50
+00:03:41,000 --> 00:03:46,762
+say version one to Room 402
+Both Alice and Bob read the room
+
+51
+00:03:46,775 --> 00:03:50,787
+freely at the same time an approach
+called optimistic concurrency
+
+52
+00:03:52,000 --> 00:03:55,475
+When it is time to save, each
+server asks the database to book
+
+53
+00:03:55,487 --> 00:03:58,400
+the room only if it is still
+on version one, then bump
+
+54
+00:03:58,413 --> 00:04:02,375
+it to version two. Alice
+arrives first and wins.
+
+55
+00:04:03,238 --> 00:04:07,050
+Bob arrives next, sees the room
+has already moved to version two,
+
+56
+00:04:07,325 --> 00:04:08,838
+and his update is rejected.
+
+57
+00:04:10,167 --> 00:04:13,554
+That rejection tells Bob's
+server someone else saved first.
+
+58
+00:04:14,417 --> 00:04:18,429
+If other rooms remain, his server
+can reload the new version and retry;
+
+59
+00:04:18,767 --> 00:04:23,655
+for a single Room 402, Bob sees Sold Out.
+
+60
+00:04:23,667 --> 00:04:27,342
+Optimistic checks scale well when reads
+outnumber writes—but under extreme
+
+61
+00:04:27,355 --> 00:04:32,192
+flash-sale contention on one item,
+repeated retries can overload the database.
+
+62
+00:04:33,533 --> 00:04:38,208
+Some databases also offer a strictest
+isolation level called Serializable
+
+63
+00:04:39,071 --> 00:04:43,083
+Rather than requiring manual version
+columns the engine ensures concurrent
+
+64
+00:04:43,095 --> 00:04:46,308
+transactions behave as if they
+ran one at a time either by
+
+65
+00:04:46,320 --> 00:04:50,108
+holding range locks or detecting
+conflicts and aborting one transaction
+
+66
+00:04:50,121 --> 00:04:53,020
+so the application can
+safely retry or decline
+
+67
+00:04:54,467 --> 00:04:58,592
+Suppose a developer ships a new
+microservice or admin script and forgets
+
+68
+00:04:58,604 --> 00:05:04,142
+the lock or version check Application
+code can be fragile That is
+
+69
+00:05:04,154 --> 00:05:09,142
+why engineers place strict rules called
+database constraints inside the storage
+
+70
+00:05:09,154 --> 00:05:12,892
+engine itself giving the database
+a final line of defense no matter
+
+71
+00:05:12,905 --> 00:05:14,117
+which service writes
+
+72
+00:05:15,333 --> 00:05:19,433
+Here is a subtle trap a standard
+unique constraint only blocks identical
+
+73
+00:05:19,446 --> 00:05:25,295
+values Suppose Alice still books June
+twelfth to fifteenth while in a hypothetical
+
+74
+00:05:25,308 --> 00:05:30,458
+date variation Bob picks June thirteenth
+to fifteenth Because their check-in
+
+75
+00:05:30,471 --> 00:05:35,146
+dates differ a basic unique rule lets
+both rows save double-booking the night
+
+76
+00:05:35,158 --> 00:05:36,370
+of June thirteenth
+
+77
+00:05:37,600 --> 00:05:42,562
+To catch overlapping stays, databases
+like PostgreSQL support range exclusion
+
+78
+00:05:42,575 --> 00:05:47,562
+constraints. Instead of comparing
+single dates, the database checks two
+
+79
+00:05:47,575 --> 00:05:51,725
+conditions together: is it the same
+room, and do the stay dates overlap?
+
+80
+00:05:52,588 --> 00:05:57,175
+When Bob's stay overlaps Alice's, the
+engine rejects the booking automatically.
+
+81
+00:05:58,500 --> 00:06:02,813
+Now suppose in a different hotel
+model, Horizon sells ten identical King
+
+82
+00:06:02,825 --> 00:06:06,212
+rooms instead of a named Room 402.
+
+83
+00:06:06,225 --> 00:06:10,375
+You cannot block dates on one
+fixed room number there.
+
+84
+00:06:10,600 --> 00:06:14,263
+Instead, the database subtracts one
+atomically across every requested night
+
+85
+00:06:14,275 --> 00:06:18,162
+while checking availability never
+drops below zero—and if even one night
+
+86
+00:06:18,175 --> 00:06:21,125
+is sold out, the entire
+transaction rolls back.
+
+87
+00:06:22,667 --> 00:06:26,905
+Real checkouts take minutes while guests
+type card details or wait on a slow
+
+88
+00:06:26,917 --> 00:06:31,517
+payment gateway Holding a database
+row lock that long would stall other
+
+89
+00:06:31,530 --> 00:06:37,417
+traffic Instead many platforms place
+a temporary hold in fast memory such
+
+90
+00:06:37,430 --> 00:06:41,629
+as Redis giving Alice a ten-minute
+countdown without tying up the database
+
+91
+00:06:42,967 --> 00:06:46,642
+When creating that hold, the system
+stamps it with a unique ownership
+
+92
+00:06:46,655 --> 00:06:51,630
+token for Alice. If she cancels,
+the store must verify her token
+
+93
+00:06:51,642 --> 00:06:54,217
+and delete the hold
+in one single atomic step.
+
+94
+00:06:55,080 --> 00:06:59,617
+Otherwise, if her hold expired between
+checking and deleting, Alice's cleanup
+
+95
+00:06:59,629 --> 00:07:02,279
+could accidentally erase
+Bob's brand-new hold.
+
+96
+00:07:03,600 --> 00:07:08,150
+If Alice closes her browser tab that
+ten-minute timer expires automatically
+
+97
+00:07:08,162 --> 00:07:13,325
+instead of leaving the room stuck
+forever Still a paused server or slow
+
+98
+00:07:13,338 --> 00:07:18,675
+payment response can outlive any timer
+A temporary hold is only a coordination
+
+99
+00:07:18,688 --> 00:07:22,838
+aid it never replaces the database's
+final check before confirming
+
+100
+00:07:24,067 --> 00:07:28,980
+To survive double-clicks or network timeouts
+the app attaches a unique idempotency
+
+101
+00:07:28,992 --> 00:07:34,417
+key to Alice's checkout request When
+properly enforced on the server seeing
+
+102
+00:07:34,430 --> 00:07:37,979
+that same key again returns her
+original result instead of charging her
+
+103
+00:07:37,992 --> 00:07:43,405
+card twice That prevents duplicate
+payments for Alice while database rules
+
+104
+00:07:43,417 --> 00:07:45,804
+still prevent Bob from
+booking the same room
+
+105
+00:07:47,033 --> 00:07:51,558
+Suppose Alice's server freezes after
+her hold expires then wakes up late
+
+106
+00:07:51,571 --> 00:07:56,170
+and tries to save anyway A lock
+service can issue an ever-increasing
+
+107
+00:07:56,183 --> 00:08:01,871
+fencing token say thirty-three for Alice
+and thirty-four for Bob Provided
+
+108
+00:08:01,883 --> 00:08:05,583
+the storage engine records the highest
+accepted token and rejects anything
+
+109
+00:08:05,596 --> 00:08:08,670
+lower than thirty-four
+stale writes fail safely
+
+110
+00:08:10,133 --> 00:08:13,595
+Put the full workflow together
+and every stage has a clear job.
+
+111
+00:08:14,458 --> 00:08:17,070
+Displayed availability
+lets Alice start checkout;
+
+112
+00:08:17,371 --> 00:08:19,671
+an idempotency key protects retries;
+
+113
+00:08:19,983 --> 00:08:22,445
+and a temporary hold
+reserves her payment window.
+
+114
+00:08:23,308 --> 00:08:29,433
+Next, the gateway authorizes payment,
+the database confirms Room 402 atomically,
+
+115
+00:08:29,446 --> 00:08:34,070
+and payment captures—or if capture fails
+after confirmation, or a late payment
+
+116
+00:08:34,083 --> 00:08:38,708
+arrives after the hold expired, recovery
+cancels the booking or refunds the charge.
+
+117
+00:08:40,033 --> 00:08:43,658
+In practice, no single design
+fits every booking platform.
+
+118
+00:08:44,521 --> 00:08:48,558
+Teams often choose upfront locks
+for scarce high-collision items, version
+
+119
+00:08:48,570 --> 00:08:52,745
+checks when browsing dwarfs bookings,
+and temporary holds paired with database
+
+120
+00:08:52,758 --> 00:08:55,133
+constraints when human
+checkouts take minutes.
+
+121
+00:08:55,995 --> 00:09:00,421
+Every choice trades off contention,
+latency, and recovery complexity.
+
+122
+00:09:01,767 --> 00:09:06,079
+Great platforms also turn these
+guarantees into honest user experience.
+
+123
+00:09:06,942 --> 00:09:10,817
+They show Alice a live hold countdown
+while she pays, and re-check
+
+124
+00:09:10,829 --> 00:09:14,992
+the database before charging Bob
+so he learns Room 402 is sold
+
+125
+00:09:15,005 --> 00:09:19,205
+out upfront—backed by automatic refunds
+if a rare timing race slips through.
+
+126
+00:09:20,533 --> 00:09:24,008
+So when two people click Book
+at the exact same moment which
+
+127
+00:09:24,020 --> 00:09:28,933
+app server responds fastest does
+not decide who gets the room One atomic
+
+128
+00:09:28,945 --> 00:09:33,333
+source of truth makes the final call
+confirming Alice and protecting Bob
+
+129
+00:09:34,195 --> 00:09:37,321
+But what happens when that same
+room is being sold across several
+
+130
+00:09:37,333 --> 00:09:42,320
+different booking websites at once That
+is a whole new synchronization problem

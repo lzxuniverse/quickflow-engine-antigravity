@@ -1,0 +1,7 @@
+00:00 PROLOGUE • What does MCP actually do?
+00:36 CHAPTER 01 • Why a shared standard?
+01:29 CHAPTER 02 • Host, clients and servers
+02:47 CHAPTER 03 • Follow one request
+05:24 CHAPTER 04 • Tools, resources and prompts
+06:43 CHAPTER 05 • Permissions and limits
+08:14 CHAPTER 06 • The takeaway and starter blueprints

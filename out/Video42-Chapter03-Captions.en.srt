@@ -1,0 +1,175 @@
+1
+00:00:00,300 --> 00:00:04,500
+Here is our example: “Find the Acme
+invoice in my demo folder, check
+
+2
+00:00:04,512 --> 00:00:09,200
+for a thirty-minute opening on Friday afternoon,
+and prepare a Slack reminder for review.”
+
+3
+00:00:10,075 --> 00:00:12,450
+Assume the services are already connected.
+
+4
+00:00:13,313 --> 00:00:17,362
+The app can request their tool lists,
+which describe what each tool does
+
+5
+00:00:17,375 --> 00:00:18,837
+and the inputs it expects.
+
+6
+00:00:19,700 --> 00:00:24,050
+That gives the model a menu of available
+actions, not unlimited access.
+
+7
+00:00:25,500 --> 00:00:27,937
+The model proposes
+two independent actions:
+
+8
+00:00:28,237 --> 00:00:30,300
+find the invoice and check the calendar.
+
+9
+00:00:31,163 --> 00:00:36,800
+The application applies its policies, then its
+clients send the corresponding MCP requests.
+
+10
+00:00:37,662 --> 00:00:41,150
+Notice the split: the model
+chooses the tool and its arguments;
+
+11
+00:00:41,375 --> 00:00:43,612
+the client handles the protocol message.
+
+12
+00:00:44,475 --> 00:00:49,825
+The draft must wait. It needs the invoice
+details and the calendar result first.
+
+13
+00:00:51,267 --> 00:00:55,329
+The file server checks the permitted
+folder and searches its backing service.
+
+14
+00:00:56,192 --> 00:00:58,342
+It returns a matching file reference.
+
+15
+00:00:59,204 --> 00:01:03,805
+Meanwhile, the calendar server retrieves
+the requested afternoon’s events in the user’s
+
+16
+00:01:03,817 --> 00:01:07,392
+time zone. These jobs
+can happen in parallel.
+
+17
+00:01:08,254 --> 00:01:11,805
+But finding a filename is not the same
+as reading an invoice, and
+
+18
+00:01:11,817 --> 00:01:14,792
+an empty-looking calendar is
+not permission to book anything.
+
+19
+00:01:16,300 --> 00:01:19,725
+Back in the host, the model
+asks to read the matching file.
+
+20
+00:01:20,588 --> 00:01:22,950
+A second tool call returns its contents:
+
+21
+00:01:23,225 --> 00:01:26,812
+invoice forty ninety-two,
+for two thousand four hundred dollars.
+
+22
+00:01:27,675 --> 00:01:32,088
+Separately, the app interprets the calendar
+events and identifies a thirty-minute
+
+23
+00:01:32,100 --> 00:01:36,638
+opening at two PM. We now have
+enough information for a draft.
+
+24
+00:01:37,500 --> 00:01:40,525
+We have not checked whether
+the invoice has actually been paid.
+
+25
+00:01:41,967 --> 00:01:46,454
+Only now does the app request a reminder
+draft, using those returned details.
+
+26
+00:01:47,317 --> 00:01:50,967
+In this example, a custom draft
+tool saves text for review;
+
+27
+00:01:51,305 --> 00:01:52,805
+it does not post to Slack.
+
+28
+00:01:53,667 --> 00:01:57,542
+Its response comes back through
+the client, just like the earlier results.
+
+29
+00:01:58,405 --> 00:02:01,555
+Creating a draft and sending
+a message are separate actions.
+
+30
+00:02:02,417 --> 00:02:06,805
+The tool’s actual implementation determines
+what happens, not its friendly name.
+
+31
+00:02:08,233 --> 00:02:12,420
+The app passes the returned results to
+the model, which summarizes them for you:
+
+32
+00:02:12,745 --> 00:02:16,883
+“I found the Acme invoice
+for twenty-four hundred dollars, identified a Friday
+
+33
+00:02:16,895 --> 00:02:19,233
+opening, and prepared
+your reminder draft.”
+
+34
+00:02:20,096 --> 00:02:21,408
+This is the complete loop:
+
+35
+00:02:21,670 --> 00:02:26,195
+discover, choose, call, return,
+then decide what comes next.
+
+36
+00:02:27,058 --> 00:02:32,546
+MCP carries the exchange. It does
+not guarantee that a source is accurate
+
+37
+00:02:32,558 --> 00:02:34,571
+or that the model interprets it correctly.

@@ -1,0 +1,16 @@
+---
+description: QuickFlow Engine 2.0 Unified All-in-One Production, QA & YouTube Delivery Rules for LZX - QuickFlow
+globs:
+alwaysApply: true
+---
+
+# QuickFlow Engine 2.0 — Unified Single-File Pointer
+
+Read and enforce `E:\Media\remotion-quickflow\AGENTS.md` (@AGENTS.md) as the single source of truth for every QuickFlow Engine 2.0 video task (script, storyboard, audio, Remotion build, closed-loop QA, and YouTube delivery package).
+
+Load project skills progressively by phase from `.agents/skills/` (`quickflow-art-direction`, `frontend-design`, `quickflow-motion-design`, `remotion-best-practices`, `remotion-markup`, `remotion-captions`, `remotion-docs`, `quickflow-visual-qa`, `remotion-studio`).
+
+Core guardrails:
+- Keep all video files strictly inside `E:\Media\remotion-quickflow\` (never write into `e:\quickflow-engine\dev\quickflow`).
+- Zero burned-in voiceover subtitle bars; Visual Anchors `<= 6 words`; export synchronized `.srt`.
+- Never run, wait for, or poll full-video MP4 rendering (`remotion render`) in an AI session; serve Studio (`http://localhost:3000`) and provide `npm run render -- --video <N>` for standalone owner execution.

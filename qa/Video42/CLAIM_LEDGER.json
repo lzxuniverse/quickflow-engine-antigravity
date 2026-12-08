@@ -1,0 +1,659 @@
+{
+  "sources": {
+    "architecture": {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/architecture",
+      "sections": "Host; Clients; Servers",
+      "finding": "Host coordinates models, policy and context. Its clients each communicate with one server. Servers expose capabilities and can run locally or remotely.",
+      "publisher": "Model Context Protocol project",
+      "version": "2026-07-28",
+      "accessDate": "2026-12-05 Asia/Saigon",
+      "updatedDate": "unknown",
+      "method": "Independently opened via web tool"
+    },
+    "version": {
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/versioning",
+      "sections": "Revisions; Negotiation",
+      "finding": "Current revision is 2026-07-28. Requests carry version and capabilities. Earlier 2025-11-25 initialization semantics must not be assumed current.",
+      "publisher": "Model Context Protocol project",
+      "version": "2026-07-28",
+      "accessDate": "2026-12-05 Asia/Saigon",
+      "updatedDate": "unknown",
+      "method": "Independently opened via web tool"
+    },
+    "overview": {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28",
+      "sections": "Overview; Security and Trust",
+      "finding": "Open interface for applications, context and tools, using JSON-RPC 2.0. Permissions and consent remain implementation responsibilities.",
+      "publisher": "Model Context Protocol project",
+      "version": "2026-07-28",
+      "accessDate": "2026-12-05 Asia/Saigon",
+      "updatedDate": "unknown",
+      "method": "Independently opened via web tool"
+    },
+    "Tools": {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+      "sections": "User Interaction Model; Listing Tools; Calling Tools; Security",
+      "finding": "Tool discovery describes names and input schemas; invocation is a client request. Model control is a design pattern, not unlimited authority or a mandatory UI.",
+      "publisher": "Model Context Protocol project",
+      "version": "2026-07-28",
+      "accessDate": "2026-12-05 Asia/Saigon",
+      "updatedDate": "unknown",
+      "method": "Independently opened via web tool"
+    },
+    "Resources": {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/resources",
+      "sections": "User Interaction Model; Reading Resources",
+      "finding": "Servers expose URI-addressed contextual data; applications determine inclusion. Resource reading is distinct from tool invocation.",
+      "publisher": "Model Context Protocol project",
+      "version": "2026-07-28",
+      "accessDate": "2026-12-05 Asia/Saigon",
+      "updatedDate": "unknown",
+      "method": "Independently opened via web tool"
+    },
+    "Prompts": {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/prompts",
+      "sections": "User Interaction Model; Getting a Prompt",
+      "finding": "Server-authored templates are intended for user selection. Retrieval supplies instructions, without guaranteeing execution.",
+      "publisher": "Model Context Protocol project",
+      "version": "2026-07-28",
+      "accessDate": "2026-12-05 Asia/Saigon",
+      "updatedDate": "unknown",
+      "method": "Independently opened via web tool"
+    },
+    "Transports": {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports",
+      "sections": "Overview; Messages",
+      "finding": "JSON-RPC is carried by stdio, Streamable HTTP or custom bindings. Transport location does not determine backend data location.",
+      "publisher": "Model Context Protocol project",
+      "version": "2026-07-28",
+      "accessDate": "2026-12-05 Asia/Saigon",
+      "updatedDate": "unknown",
+      "method": "Independently opened via web tool"
+    },
+    "Authorization": {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization",
+      "sections": "Purpose and Scope; Token Audience Binding and Validation",
+      "finding": "HTTP authorization is optional and OAuth-based. Protected-server tokens require validation and correct audience; MCP tokens do not establish backend service permissions.",
+      "publisher": "Model Context Protocol project",
+      "version": "2026-07-28",
+      "accessDate": "2026-12-05 Asia/Saigon",
+      "updatedDate": "unknown",
+      "method": "Independently opened via web tool"
+    },
+    "Elicitation": {
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation",
+      "sections": "Capabilities; Elicitation Requests",
+      "finding": "Supported clients mediate requests for user information. Current server input requests are embedded in InputRequiredResult; this does not define universal send approval.",
+      "publisher": "Model Context Protocol project",
+      "version": "2026-07-28",
+      "accessDate": "2026-12-05 Asia/Saigon",
+      "updatedDate": "unknown",
+      "method": "Independently opened via web tool"
+    },
+    "Security": {
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
+      "sections": "Token Passthrough; Scope Minimization; Resources and Tools",
+      "finding": "Audience isolation, minimal scopes and defenses matter. Protocol connectivity alone is not a guarantee of safe or correct output.",
+      "publisher": "Model Context Protocol project",
+      "version": "2026-07-28",
+      "accessDate": "2026-12-05 Asia/Saigon",
+      "updatedDate": "unknown",
+      "method": "Independently opened via web tool"
+    }
+  },
+  "claims": [
+    {
+      "claimId": "CL-001",
+      "scene": "p01_task",
+      "exactNarration": "One request. Three apps. How does an AI actually connect them? Imagine asking it to find an invoice, check your calendar, and prepare a reminder draft—not sent. Before MCP, those connections existed, just wired differently for every app.",
+      "scope": "Conceptual explainer; synthetic Acme/calendar/draft fixtures, not an executed service integration",
+      "sources": [
+        "overview",
+        "architecture"
+      ],
+      "takeaway": "Recognizable invoice/calendar/draft example",
+      "sourceVerdict": "SUPPORTED_CONCEPTUAL_SCOPE",
+      "crossModalVerdict": "BLOCKED pending actual listening and complete visual regression",
+      "startFrame": 0,
+      "endFrame": 603,
+      "cueIds": [
+        "one_request_open",
+        "find_invoice",
+        "check_calendar",
+        "reminder_draft",
+        "wired_differently"
+      ],
+      "srtRangeSeconds": [
+        0.25,
+        18.85
+      ]
+    },
+    {
+      "claimId": "CL-002",
+      "scene": "p02_answer",
+      "exactNarration": "MCP gives AI apps and tools a shared interface: how to discover capabilities and request actions. It does not decide what to do. Your AI app still coordinates decisions and enforces its configured policies.",
+      "scope": "Conceptual explainer; synthetic Acme/calendar/draft fixtures, not an executed service integration",
+      "sources": [
+        "overview",
+        "architecture"
+      ],
+      "takeaway": "MCP supplies an interface; application decides",
+      "sourceVerdict": "SUPPORTED_CONCEPTUAL_SCOPE",
+      "crossModalVerdict": "BLOCKED pending actual listening and complete visual regression",
+      "startFrame": 603,
+      "endFrame": 1089,
+      "cueIds": [
+        "shared_interface",
+        "discover",
+        "does_not_decide",
+        "enforces_policies"
+      ],
+      "srtRangeSeconds": [
+        20.2,
+        34.95
+      ]
+    },
+    {
+      "claimId": "CL-003",
+      "scene": "c01_01_integrations",
+      "exactNarration": "Imagine four AI apps and five services. If every pair needs its own integration, that is twenty bridges to build and maintain. Add another AI app, and you need five more. Change one service, and several integrations may need updating. Copying information by hand is one workaround. Custom connectors are another. Neither automatically gives the whole ecosystem one shared language.",
+      "scope": "Conceptual explainer; synthetic Acme/calendar/draft fixtures, not an executed service integration",
+      "sources": [
+        "overview"
+      ],
+      "takeaway": "Custom pairwise integration grows with combinations",
+      "sourceVerdict": "SUPPORTED_CONCEPTUAL_SCOPE",
+      "crossModalVerdict": "BLOCKED pending actual listening and complete visual regression",
+      "startFrame": 1089,
+      "endFrame": 1959,
+      "cueIds": [
+        "four_five",
+        "twenty_bridges",
+        "five_more",
+        "change_one"
+      ],
+      "srtRangeSeconds": [
+        36.6,
+        64.125
+      ]
+    },
+    {
+      "claimId": "CL-004",
+      "scene": "c01_02_standard",
+      "exactNarration": "Each AI app implements the client side, and each service exposes a compatible server. One AI app can reach all five servers. Then a second app reuses those exact same server implementations. Think of USB-C: matching interfaces, not one central machine. There is no mandatory MCP cloud.",
+      "scope": "Conceptual explainer; synthetic Acme/calendar/draft fixtures, not an executed service integration",
+      "sources": [
+        "architecture"
+      ],
+      "takeaway": "Compatible server implementations can be reused",
+      "sourceVerdict": "SUPPORTED_CONCEPTUAL_SCOPE",
+      "crossModalVerdict": "BLOCKED pending actual listening and complete visual regression",
+      "startFrame": 1959,
+      "endFrame": 2674,
+      "cueIds": [
+        "client_side",
+        "compatible_server",
+        "all_five",
+        "second_app",
+        "usbc",
+        "no_cloud"
+      ],
+      "srtRangeSeconds": [
+        65.4,
+        87.75
+      ]
+    },
+    {
+      "claimId": "CL-005",
+      "scene": "c02_01_host",
+      "exactNarration": "The host is the AI application you use: a chat app, an assistant, or an AI workspace. It coordinates the model, the conversation, and access to connected services. Inside it, MCP clients handle communication with servers. Each client talks to one server. Think of the client as the connection component, not a second AI making decisions.",
+      "scope": "Conceptual explainer; synthetic Acme/calendar/draft fixtures, not an executed service integration",
+      "sources": [
+        "architecture"
+      ],
+      "takeaway": "Host contains model and one client per server",
+      "sourceVerdict": "SUPPORTED_CONCEPTUAL_SCOPE",
+      "crossModalVerdict": "BLOCKED pending actual listening and complete visual regression",
+      "startFrame": 2674,
+      "endFrame": 3474,
+      "cueIds": [
+        "the_host",
+        "the_model",
+        "mcp_clients",
+        "one_server",
+        "not_second_ai"
+      ],
+      "srtRangeSeconds": [
+        89.433,
+        114.496
+      ]
+    },
+    {
+      "claimId": "CL-006",
+      "scene": "c02_02_servers",
+      "exactNarration": "An MCP server exposes capabilities through that shared interface. Behind it, ordinary software still does the work: searching files, checking schedules, or calling an existing API. One server might connect to one service or several. MCP is not the agent choosing a plan, and it does not replace the systems your apps already use.",
+      "scope": "Conceptual explainer; synthetic Acme/calendar/draft fixtures, not an executed service integration",
+      "sources": [
+        "architecture"
+      ],
+      "takeaway": "Servers expose capabilities; software executes",
+      "sourceVerdict": "SUPPORTED_CONCEPTUAL_SCOPE",
+      "crossModalVerdict": "BLOCKED pending actual listening and complete visual regression",
+      "startFrame": 3474,
+      "endFrame": 4205,
+      "cueIds": [
+        "mcp_server",
+        "ordinary_software",
+        "one_or_several",
+        "not_agent"
+      ],
+      "srtRangeSeconds": [
+        115.9,
+        138.875
+      ]
+    },
+    {
+      "claimId": "CL-007",
+      "scene": "c02_03_transport",
+      "exactNarration": "The requests use a structured message format called JSON-RPC. The connection can use local process pipes, called standard input and output, or Streamable HTTP over a network. That describes how the app reaches the MCP server, not where all the data must live. A local server can still call a cloud service. The useful idea is consistency across those connections.",
+      "scope": "Conceptual explainer; synthetic Acme/calendar/draft fixtures, not an executed service integration",
+      "sources": [
+        "Transports"
+      ],
+      "takeaway": "Message format is separate from transport and storage",
+      "sourceVerdict": "SUPPORTED_CONCEPTUAL_SCOPE",
+      "crossModalVerdict": "BLOCKED pending actual listening and complete visual regression",
+      "startFrame": 4205,
+      "endFrame": 5023,
+      "cueIds": [
+        "structured_format",
+        "local_pipes",
+        "streamable_http",
+        "local_calls_cloud"
+      ],
+      "srtRangeSeconds": [
+        140.267,
+        165.967
+      ]
+    },
+    {
+      "claimId": "CL-008",
+      "scene": "c03_01_discover",
+      "exactNarration": "Here is our example: “Find the Acme invoice in my demo folder, check for a thirty-minute opening on Friday afternoon, and prepare a Slack reminder for review.” Assume the services are already connected. The app can request their tool lists, which describe what each tool does and the inputs it expects. That gives the model a menu of available actions, not unlimited access.",
+      "scope": "Conceptual explainer; synthetic Acme/calendar/draft fixtures, not an executed service integration",
+      "sources": [
+        "Tools"
+      ],
+      "takeaway": "Discover tool descriptions and inputs",
+      "sourceVerdict": "SUPPORTED_CONCEPTUAL_SCOPE",
+      "crossModalVerdict": "BLOCKED pending actual listening and complete visual regression",
+      "startFrame": 5023,
+      "endFrame": 5785,
+      "cueIds": [
+        "our_example",
+        "already_connected",
+        "tool_lists",
+        "inputs_expects",
+        "not_unlimited"
+      ],
+      "srtRangeSeconds": [
+        167.733,
+        191.483
+      ]
+    },
+    {
+      "claimId": "CL-009",
+      "scene": "c03_02_select",
+      "exactNarration": "The model proposes two independent actions: find the invoice and check the calendar. The application applies its policies, then its clients send the corresponding MCP requests. Notice the split: the model chooses the tool and its arguments; the client handles the protocol message. The draft must wait. It needs the invoice details and the calendar result first.",
+      "scope": "Conceptual explainer; synthetic Acme/calendar/draft fixtures, not an executed service integration",
+      "sources": [
+        "Tools",
+        "architecture"
+      ],
+      "takeaway": "Model proposes; application checks; clients send",
+      "sourceVerdict": "SUPPORTED_CONCEPTUAL_SCOPE",
+      "crossModalVerdict": "BLOCKED pending actual listening and complete visual regression",
+      "startFrame": 5785,
+      "endFrame": 6558,
+      "cueIds": [
+        "two_actions",
+        "applies_policies",
+        "clients_send",
+        "model_chooses",
+        "draft_wait"
+      ],
+      "srtRangeSeconds": [
+        192.933,
+        217.258
+      ]
+    },
+    {
+      "claimId": "CL-010",
+      "scene": "c03_03_parallel_reads",
+      "exactNarration": "The file server checks the permitted folder and searches its backing service. It returns a matching file reference. Meanwhile, the calendar server retrieves the requested afternoon’s events in the user’s time zone. These jobs can happen in parallel. But finding a filename is not the same as reading an invoice, and an empty-looking calendar is not permission to book anything.",
+      "scope": "Conceptual explainer; synthetic Acme/calendar/draft fixtures, not an executed service integration",
+      "sources": [
+        "Tools"
+      ],
+      "takeaway": "Independent reads return separately; draft waits",
+      "sourceVerdict": "SUPPORTED_CONCEPTUAL_SCOPE",
+      "crossModalVerdict": "BLOCKED pending actual listening and complete visual regression",
+      "startFrame": 6558,
+      "endFrame": 7309,
+      "cueIds": [
+        "permitted_folder",
+        "file_reference",
+        "meanwhile",
+        "parallel",
+        "not_same_reading"
+      ],
+      "srtRangeSeconds": [
+        218.7,
+        242.225
+      ]
+    },
+    {
+      "claimId": "CL-011",
+      "scene": "c03_04_read_and_reason",
+      "exactNarration": "Back in the host, the model asks to read the matching file. A second tool call returns its contents: invoice forty ninety-two, for two thousand four hundred dollars. Separately, the app interprets the calendar events and identifies a thirty-minute opening at two PM. We now have enough information for a draft. We have not checked whether the invoice has actually been paid.",
+      "scope": "Conceptual explainer; synthetic Acme/calendar/draft fixtures, not an executed service integration",
+      "sources": [
+        "Tools"
+      ],
+      "takeaway": "Read invoice and interpret calendar before drafting",
+      "sourceVerdict": "SUPPORTED_CONCEPTUAL_SCOPE",
+      "crossModalVerdict": "BLOCKED pending actual listening and complete visual regression",
+      "startFrame": 7309,
+      "endFrame": 8079,
+      "cueIds": [
+        "asks_read",
+        "returns_contents",
+        "interprets_calendar",
+        "two_pm",
+        "not_checked"
+      ],
+      "srtRangeSeconds": [
+        243.733,
+        267.958
+      ]
+    },
+    {
+      "claimId": "CL-012",
+      "scene": "c03_05_prepare_draft",
+      "exactNarration": "Only now does the app request a reminder draft, using those returned details. In this example, a custom draft tool saves text for review; it does not post to Slack. Its response comes back through the client, just like the earlier results. Creating a draft and sending a message are separate actions. The tool’s actual implementation determines what happens, not its friendly name.",
+      "scope": "Conceptual explainer; synthetic Acme/calendar/draft fixtures, not an executed service integration",
+      "sources": [
+        "Tools"
+      ],
+      "takeaway": "Custom draft saves text; it does not send Slack messages",
+      "sourceVerdict": "SUPPORTED_CONCEPTUAL_SCOPE",
+      "crossModalVerdict": "BLOCKED pending actual listening and complete visual regression",
+      "startFrame": 8079,
+      "endFrame": 8867,
+      "cueIds": [
+        "only_now",
+        "returned_details",
+        "custom_draft",
+        "not_post_slack",
+        "response_back"
+      ],
+      "srtRangeSeconds": [
+        269.4,
+        294.238
+      ]
+    },
+    {
+      "claimId": "CL-013",
+      "scene": "c03_06_answer",
+      "exactNarration": "The app passes the returned results to the model, which summarizes them for you: “I found the Acme invoice for twenty-four hundred dollars, identified a Friday opening, and prepared your reminder draft.” This is the complete loop: discover, choose, call, return, then decide what comes next. MCP carries the exchange. It does not guarantee that a source is accurate or that the model interprets it correctly.",
+      "scope": "Conceptual explainer; synthetic Acme/calendar/draft fixtures, not an executed service integration",
+      "sources": [
+        "Tools",
+        "Security"
+      ],
+      "takeaway": "Host combines results without a truth guarantee",
+      "sourceVerdict": "SUPPORTED_CONCEPTUAL_SCOPE",
+      "crossModalVerdict": "BLOCKED pending actual listening and complete visual regression",
+      "startFrame": 8867,
+      "endFrame": 9712,
+      "cueIds": [
+        "returned_results",
+        "summarizes",
+        "complete_loop",
+        "does_not_guarantee"
+      ],
+      "srtRangeSeconds": [
+        295.667,
+        322.005
+      ]
+    },
+    {
+      "claimId": "CL-014",
+      "scene": "c04_01_tools",
+      "exactNarration": "We have followed tools: functions that do something, such as searching files or preparing a draft. Tools are described as model-controlled because the model can select them while handling your request. That does not mean unrestricted authority. The host’s policies and the server’s permissions still apply, and some tools only read information while others can change it.",
+      "scope": "Conceptual explainer; synthetic Acme/calendar/draft fixtures, not an executed service integration",
+      "sources": [
+        "Tools"
+      ],
+      "takeaway": "Tools expose actions, subject to permissions",
+      "sourceVerdict": "SUPPORTED_CONCEPTUAL_SCOPE",
+      "crossModalVerdict": "BLOCKED pending actual listening and complete visual regression",
+      "startFrame": 9712,
+      "endFrame": 10412,
+      "cueIds": [
+        "tools",
+        "searching_preparing",
+        "model_controlled",
+        "permissions_apply"
+      ],
+      "srtRangeSeconds": [
+        324.033,
+        345.796
+      ]
+    },
+    {
+      "claimId": "CL-015",
+      "scene": "c04_02_resources",
+      "exactNarration": "Resources provide context: a document, a database schema, or other information exposed by a server. The host decides how to make that context available, sometimes through user selection and sometimes automatically. Unlike a tool call, the focus is the information being supplied. A resource is not automatically current, trustworthy, or safe to share just because it is read-only.",
+      "scope": "Conceptual explainer; synthetic Acme/calendar/draft fixtures, not an executed service integration",
+      "sources": [
+        "Resources"
+      ],
+      "takeaway": "Resources supply application-selected context",
+      "sourceVerdict": "SUPPORTED_CONCEPTUAL_SCOPE",
+      "crossModalVerdict": "BLOCKED pending actual listening and complete visual regression",
+      "startFrame": 10412,
+      "endFrame": 11194,
+      "cueIds": [
+        "resources",
+        "a_document",
+        "host_decides",
+        "not_automatically"
+      ],
+      "srtRangeSeconds": [
+        347.167,
+        371.954
+      ]
+    },
+    {
+      "claimId": "CL-016",
+      "scene": "c04_03_prompts",
+      "exactNarration": "Prompts are reusable instruction templates offered by a server. You might choose “Review an invoice” rather than writing the same instructions every time. That is why prompts are described as user-controlled. Selecting one supplies guidance to the AI application. It does not magically execute a guaranteed workflow. Tools, resources, and prompts are supported capabilities; not every server or app exposes all three.",
+      "scope": "Conceptual explainer; synthetic Acme/calendar/draft fixtures, not an executed service integration",
+      "sources": [
+        "Prompts"
+      ],
+      "takeaway": "Prompts supply user-selected reusable guidance",
+      "sourceVerdict": "SUPPORTED_CONCEPTUAL_SCOPE",
+      "crossModalVerdict": "BLOCKED pending actual listening and complete visual regression",
+      "startFrame": 11194,
+      "endFrame": 12092,
+      "cueIds": [
+        "prompts",
+        "review_invoice",
+        "supplies_guidance",
+        "not_every_server"
+      ],
+      "srtRangeSeconds": [
+        373.233,
+        401.583
+      ]
+    },
+    {
+      "claimId": "CL-017",
+      "scene": "c05_01_approval",
+      "exactNarration": "So what stops an assistant from sending the wrong message? A well-designed app combines limited permissions, server-side checks, and approval policies. In our example, sending requires a separate review of the destination and exact text. That is an application rule, not a universal MCP pop-up. MCP also supports elicitation: a server can request more user input, such as which folder to use, when the client supports it.",
+      "scope": "Conceptual explainer; synthetic Acme/calendar/draft fixtures, not an executed service integration",
+      "sources": [
+        "Tools",
+        "Elicitation"
+      ],
+      "takeaway": "Application approval differs from supported elicitation",
+      "sourceVerdict": "SUPPORTED_CONCEPTUAL_SCOPE",
+      "crossModalVerdict": "BLOCKED pending actual listening and complete visual regression",
+      "startFrame": 12092,
+      "endFrame": 13018,
+      "cueIds": [
+        "limited_permissions",
+        "sending_requires",
+        "application_rule",
+        "elicitation"
+      ],
+      "srtRangeSeconds": [
+        403.367,
+        432.579
+      ]
+    },
+    {
+      "claimId": "CL-018",
+      "scene": "c05_02_authorization",
+      "exactNarration": "For protected remote servers, MCP defines an OAuth-based authorization framework. Think of an access token as a limited keycard intended for a particular server, with allowed scopes. The server must check it. Its separate permission to reach Google Drive is another boundary. The exact limits depend on the service and setup. Connecting through MCP does not automatically restrict every tool to one folder or make every integration safe.",
+      "scope": "Conceptual explainer; synthetic Acme/calendar/draft fixtures, not an executed service integration",
+      "sources": [
+        "Authorization",
+        "Security"
+      ],
+      "takeaway": "Server token and backend permissions are separate",
+      "sourceVerdict": "SUPPORTED_CONCEPTUAL_SCOPE",
+      "crossModalVerdict": "BLOCKED pending actual listening and complete visual regression",
+      "startFrame": 13018,
+      "endFrame": 13936,
+      "cueIds": [
+        "protected_remote",
+        "limited_keycard",
+        "must_check",
+        "drive_boundary",
+        "exact_limits"
+      ],
+      "srtRangeSeconds": [
+        434.033,
+        463.296
+      ]
+    },
+    {
+      "claimId": "CL-019",
+      "scene": "c05_03_limits",
+      "exactNarration": "There is one more boundary: correctness. A connected tool can return incomplete information, a document can contain misleading instructions, and a model can still choose the wrong action. Treat tool output as information to evaluate, not as authority to override your request. MCP makes the connection more consistent. Good tool design, permissions, and review determine how useful and dependable the complete system becomes.",
+      "scope": "Conceptual explainer; synthetic Acme/calendar/draft fixtures, not an executed service integration",
+      "sources": [
+        "Security"
+      ],
+      "takeaway": "Connectivity does not imply correctness",
+      "sourceVerdict": "SUPPORTED_CONCEPTUAL_SCOPE",
+      "crossModalVerdict": "BLOCKED pending actual listening and complete visual regression",
+      "startFrame": 13936,
+      "endFrame": 14821,
+      "cueIds": [
+        "incomplete_info",
+        "misleading_instr",
+        "wrong_action",
+        "not_authority",
+        "more_consistent"
+      ],
+      "srtRangeSeconds": [
+        464.633,
+        492.621
+      ]
+    },
+    {
+      "claimId": "CL-020",
+      "scene": "c06_01_recap",
+      "exactNarration": "So what does MCP actually do? MCP standardizes how AI applications discover and access tools, context, and prompt templates. The AI application still decides how to use them, under its policies and permissions. The underlying tools and services execute the work and return results. MCP is neither the brain nor a guarantee—it is the shared interface.",
+      "scope": "Conceptual explainer; synthetic Acme/calendar/draft fixtures, not an executed service integration",
+      "sources": [
+        "overview",
+        "architecture"
+      ],
+      "takeaway": "Decide, connect, execute and return",
+      "sourceVerdict": "SUPPORTED_CONCEPTUAL_SCOPE",
+      "crossModalVerdict": "BLOCKED pending actual listening and complete visual regression",
+      "startFrame": 14821,
+      "endFrame": 15660,
+      "cueIds": [
+        "mcp_standardizes",
+        "ai_application",
+        "tools_services",
+        "neither_brain"
+      ],
+      "srtRangeSeconds": [
+        494.333,
+        520.783
+      ]
+    },
+    {
+      "claimId": "CL-021",
+      "scene": "c06_02_resources",
+      "exactNarration": "If you want to try it, start with read-only access and sample files. Limit what is connected, and review changes before they happen. I have included two blueprints in the description: a starter instruction for everyday users, and a local test-server brief for builders. They are starting points, not security guarantees. Your app and server must enforce the real restrictions.",
+      "scope": "Conceptual explainer; synthetic Acme/calendar/draft fixtures, not an executed service integration",
+      "sources": [
+        "Security"
+      ],
+      "takeaway": "Start with limited sample access; guidance is not enforcement",
+      "sourceVerdict": "SUPPORTED_CONCEPTUAL_SCOPE",
+      "crossModalVerdict": "BLOCKED pending actual listening and complete visual regression",
+      "startFrame": 15660,
+      "endFrame": 16441,
+      "cueIds": [
+        "read_only",
+        "limit_connected",
+        "review_changes",
+        "two_blueprints",
+        "not_guarantees"
+      ],
+      "srtRangeSeconds": [
+        522.1,
+        546.587
+      ]
+    },
+    {
+      "claimId": "CL-022",
+      "scene": "c06_03_next",
+      "exactNarration": "But a shared interface creates another challenge: choosing between everything it connects. When several tools sound almost the same, how does an AI know which one to use? In the next video, we will trace a wrong tool choice and the designs that can help prevent it. Subscribe if you want to see that decision happen, step by step.",
+      "scope": "Conceptual explainer; synthetic Acme/calendar/draft fixtures, not an executed service integration",
+      "sources": [
+        "Tools"
+      ],
+      "takeaway": "Tool selection is the next bounded question",
+      "sourceVerdict": "SUPPORTED_CONCEPTUAL_SCOPE",
+      "crossModalVerdict": "BLOCKED pending actual listening and complete visual regression",
+      "startFrame": 16441,
+      "endFrame": 17094,
+      "cueIds": [
+        "another_challenge",
+        "sound_same",
+        "which_one",
+        "next_video"
+      ],
+      "srtRangeSeconds": [
+        548.133,
+        568.433
+      ]
+    }
+  ],
+  "limitations": [
+    "No producer-approved research or lock manifest was available. This is Agent02 reconstruction, not retroactive approval.",
+    "Illustrative numeric fixture values are not empirical claims. Pairwise count is conditional arithmetic: 4*5=20, then +5.",
+    "SDK/product versions, plans and regions are inapplicable: no product compatibility or real execution promised.",
+    "Current protocol differs in initialization/input flow; existing narration does not claim a wire-level handshake implementation."
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "schemaVersion": "2.0.0",
+  "episode": 1,
+  "composition": "video-1",
+  "revision": "8415aed0d28f5bdcd3e9cad6e47a00ce5794f570b1792517d383c70fd1757650",
+  "requiredScenes": [
+    "p01_task",
+    "p02_answer",
+    "c01_01_race",
+    "c01_02_gap",
+    "c01_03_collision",
+    "c01_04_isolation",
+    "c02_01_lock",
+    "c02_02_queue",
+    "c02_03_tradeoff",
+    "c02_04_skip_locked",
+    "c03_01_optimistic",
+    "c03_02_conflict",
+    "c03_03_retry",
+    "c03_04_serializable",
+    "c04_01_constraint",
+    "c04_02_unique_trap",
+    "c04_03_exclusion",
+    "c04_04_multi_unit",
+    "c05_01_hold",
+    "c05_02_safe_release",
+    "c05_03_lease_limit",
+    "c05_04_idempotency",
+    "c05_05_fencing",
+    "c06_01_architecture",
+    "c06_02_choosing",
+    "c06_03_ux_reality",
+    "c06_04_recap"
+  ],
+  "browserEvidence": {
+    "phaseA_chromiumHeadless": {
+      "present": true,
+      "status": "PASS",
+      "automatedPlaybackProbeCount": 8
+    },
+    "phaseB_chromeHeaded": {
+      "present": true,
+      "status": "PASS",
+      "executablePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "transitionWindowCount": 8,
+      "transitionSheets": [
+        "out/qa/video1/transition-sheet-1.png"
+      ]
+    }
+  },
+  "updatedAt": "2026-12-08T07:18:01.081Z",
+  "perceptualAudioAudition": "OWNER_REVIEW_REQUIRED (NOT_CHECKED by agent; technical metering only)",
+  "criteria": {
+    "duration": {
+      "id": "duration",
+      "label": "Episode duration (> 480s / 8 min)",
+      "kind": "automated",
+      "status": "PASS",
+      "evidence": "totalDurationSec=592.667",
+      "scenesReviewed": [],
+      "revision": "8415aed0d28f5bdcd3e9cad6e47a00ce5794f570b1792517d383c70fd1757650"
+    },
+    "technical_audio_validation": {
+      "id": "technical_audio_validation",
+      "label": "Technical & audio validation (TS, manifest, SRT, ebur128)",
+      "kind": "automated",
+      "status": "PASS",
+      "evidence": "tsc=PASS, validator=PASS",
+      "scenesReviewed": [],
+      "revision": "8415aed0d28f5bdcd3e9cad6e47a00ce5794f570b1792517d383c70fd1757650"
+    },
+    "live_browser_inspection": {
+      "id": "live_browser_inspection",
+      "label": "Dual-browser inspection (Phase A Chromium Headless + Phase B Google Chrome Headed)",
+      "kind": "automated",
+      "status": "PASS",
+      "evidence": "phaseA(chromium-headless)=PASS, phaseB(chrome-headed)=PASS",
+      "scenesReviewed": [
+        "p01_task",
+        "c01_01_race",
+        "c02_01_lock",
+        "c03_01_optimistic",
+        "c04_01_constraint",
+        "c05_01_hold",
+        "c06_01_architecture",
+        "EndScreen"
+      ],
+      "revision": "8415aed0d28f5bdcd3e9cad6e47a00ce5794f570b1792517d383c70fd1757650"
+    },
+    "connectors_badges": {
+      "id": "connectors_badges",
+      "label": "Connector attachment, routing, visibility & badge clearance",
+      "kind": "hybrid",
+      "status": "NOT_CHECKED",
+      "evidence": "Pending Agent 02 Chrome Headed visual & scene-level review",
+      "scenesReviewed": [],
+      "revision": "8415aed0d28f5bdcd3e9cad6e47a00ce5794f570b1792517d383c70fd1757650"
+    },
+    "composition_readability": {
+      "id": "composition_readability",
+      "label": "Balanced 1920x1080 composition & 360-390px readability",
+      "kind": "hybrid",
+      "status": "NOT_CHECKED",
+      "evidence": "Pending Agent 02 Chrome Headed visual & scene-level review",
+      "scenesReviewed": [],
+      "revision": "8415aed0d28f5bdcd3e9cad6e47a00ce5794f570b1792517d383c70fd1757650"
+    },
+    "content_clarity": {
+      "id": "content_clarity",
+      "label": "Content accuracy & Global Mass Tech clarity",
+      "kind": "ai_judgment",
+      "status": "NOT_CHECKED",
+      "evidence": "Pending Agent 02 Chrome Headed visual & scene-level review",
+      "scenesReviewed": [],
+      "revision": "8415aed0d28f5bdcd3e9cad6e47a00ce5794f570b1792517d383c70fd1757650"
+    },
+    "objects_25d": {
+      "id": "objects_25d",
+      "label": "2.5D object quality & entity recognizability",
+      "kind": "ai_judgment",
+      "status": "NOT_CHECKED",
+      "evidence": "Pending Agent 02 Chrome Headed visual & scene-level review",
+      "scenesReviewed": [],
+      "revision": "8415aed0d28f5bdcd3e9cad6e47a00ce5794f570b1792517d383c70fd1757650"
+    },
+    "colors_typography": {
+      "id": "colors_typography",
+      "label": "Rich coordinated object colors & signature chamfered typography",
+      "kind": "ai_judgment",
+      "status": "NOT_CHECKED",
+      "evidence": "Pending Agent 02 Chrome Headed visual & scene-level review",
+      "scenesReviewed": [],
+      "revision": "8415aed0d28f5bdcd3e9cad6e47a00ce5794f570b1792517d383c70fd1757650"
+    },
+    "explanatory_motion": {
+      "id": "explanatory_motion",
+      "label": "Explanatory motion & narration-driven sequencing (ordered transitions + Chrome Headed)",
+      "kind": "ai_judgment",
+      "status": "NOT_CHECKED",
+      "evidence": "Pending Agent 02 Chrome Headed visual & scene-level review",
+      "scenesReviewed": [],
+      "revision": "8415aed0d28f5bdcd3e9cad6e47a00ce5794f570b1792517d383c70fd1757650"
+    },
+    "visual_state_consistency": {
+      "id": "visual_state_consistency",
+      "label": "Visual state consistency (no contradictory locks/states/labels)",
+      "kind": "ai_judgment",
+      "status": "NOT_CHECKED",
+      "evidence": "Pending Agent 02 Chrome Headed visual & scene-level review",
+      "scenesReviewed": [],
+      "revision": "8415aed0d28f5bdcd3e9cad6e47a00ce5794f570b1792517d383c70fd1757650"
+    }
+  }
+}

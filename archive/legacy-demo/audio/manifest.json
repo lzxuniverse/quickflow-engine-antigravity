@@ -1,0 +1,27 @@
+{
+  "s1_hook": {
+    "duration": 18.31,
+    "frames": 564,
+    "filename": "s1_hook.wav"
+  },
+  "s2_p1_query": {
+    "duration": 14.78,
+    "frames": 458,
+    "filename": "s2_p1_query.wav"
+  },
+  "s2_p2_mcp": {
+    "duration": 15.43,
+    "frames": 477,
+    "filename": "s2_p2_mcp.wav"
+  },
+  "s2_p3_db": {
+    "duration": 14.35,
+    "frames": 445,
+    "filename": "s2_p3_db.wav"
+  },
+  "s3_prompts": {
+    "duration": 15.38,
+    "frames": 476,
+    "filename": "s3_prompts.wav"
+  }
+}

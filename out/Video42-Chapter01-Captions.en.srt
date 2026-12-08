@@ -1,0 +1,55 @@
+1
+00:00:00,300 --> 00:00:03,275
+Imagine four AI apps and five services.
+
+2
+00:00:04,138 --> 00:00:08,825
+If every pair needs its own integration,
+that is twenty bridges to build and maintain.
+
+3
+00:00:09,688 --> 00:00:12,538
+Add another AI app,
+and you need five more.
+
+4
+00:00:13,400 --> 00:00:17,138
+Change one service, and several
+integrations may need updating.
+
+5
+00:00:18,000 --> 00:00:20,737
+Copying information by
+hand is one workaround.
+
+6
+00:00:21,600 --> 00:00:26,512
+Custom connectors are another. Neither
+automatically gives the whole ecosystem
+
+7
+00:00:26,525 --> 00:00:27,825
+one shared language.
+
+8
+00:00:29,100 --> 00:00:34,362
+Each AI app implements the client side,
+and each service exposes a compatible server.
+
+9
+00:00:35,225 --> 00:00:38,050
+One AI app can reach all five servers.
+
+10
+00:00:38,912 --> 00:00:42,875
+Then a second app reuses those
+exact same server implementations.
+
+11
+00:00:43,738 --> 00:00:48,088
+Think of USB-C: matching
+interfaces, not one central machine.
+
+12
+00:00:48,950 --> 00:00:51,450
+There is no mandatory MCP cloud.

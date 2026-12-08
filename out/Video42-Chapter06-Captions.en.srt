@@ -1,0 +1,78 @@
+1
+00:00:00,300 --> 00:00:07,100
+So what does MCP actually do? MCP
+standardizes how AI applications discover and
+
+2
+00:00:07,112 --> 00:00:13,475
+access tools, context, and prompt templates.
+The AI application still decides how
+
+3
+00:00:13,487 --> 00:00:19,050
+to use them, under its policies and permissions.
+The underlying tools and services
+
+4
+00:00:19,063 --> 00:00:26,750
+execute the work and return results. MCP is neither
+the brain nor a guarantee—it is the shared interface.
+
+5
+00:00:28,067 --> 00:00:32,129
+If you want to try it, start with
+read-only access and sample files.
+
+6
+00:00:32,992 --> 00:00:36,417
+Limit what is connected, and review
+changes before they happen.
+
+7
+00:00:37,279 --> 00:00:39,655
+I have included two blueprints
+in the description:
+
+8
+00:00:39,967 --> 00:00:44,717
+a starter instruction for everyday users,
+and a local test-server brief for builders.
+
+9
+00:00:45,580 --> 00:00:48,642
+They are starting points,
+not security guarantees.
+
+10
+00:00:49,505 --> 00:00:52,554
+Your app and server must
+enforce the real restrictions.
+
+11
+00:00:54,100 --> 00:00:56,538
+But a shared interface
+creates another challenge:
+
+12
+00:00:56,800 --> 00:00:58,725
+choosing between everything it connects.
+
+13
+00:00:59,588 --> 00:01:03,462
+When several tools sound almost
+the same, how does an AI know which
+
+14
+00:01:03,475 --> 00:01:07,612
+one to use? In the next video,
+we will trace a wrong tool
+
+15
+00:01:07,625 --> 00:01:09,887
+choice and the designs
+that can help prevent it.
+
+16
+00:01:10,750 --> 00:01:14,400
+Subscribe if you want to see that
+decision happen, step by step.

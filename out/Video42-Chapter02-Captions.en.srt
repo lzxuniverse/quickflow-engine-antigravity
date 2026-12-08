@@ -1,0 +1,85 @@
+1
+00:00:00,300 --> 00:00:02,787
+The host is the AI application you use:
+
+2
+00:00:03,037 --> 00:00:06,550
+a chat app, an assistant,
+or an AI workspace.
+
+3
+00:00:07,413 --> 00:00:12,087
+It coordinates the model, the conversation,
+and access to connected services.
+
+4
+00:00:12,950 --> 00:00:17,025
+Inside it, MCP clients handle
+communication with servers.
+
+5
+00:00:17,888 --> 00:00:19,825
+Each client talks to one server.
+
+6
+00:00:20,688 --> 00:00:25,363
+Think of the client as the connection
+component, not a second AI making decisions.
+
+7
+00:00:26,767 --> 00:00:31,017
+An MCP server exposes capabilities
+through that shared interface.
+
+8
+00:00:31,880 --> 00:00:34,680
+Behind it, ordinary software
+still does the work:
+
+9
+00:00:34,992 --> 00:00:39,279
+searching files, checking schedules,
+or calling an existing API.
+
+10
+00:00:40,142 --> 00:00:43,080
+One server might connect
+to one service or several.
+
+11
+00:00:43,942 --> 00:00:47,829
+MCP is not the agent choosing
+a plan, and it does not replace
+
+12
+00:00:47,842 --> 00:00:49,742
+the systems your apps already use.
+
+13
+00:00:51,133 --> 00:00:55,020
+The requests use a structured
+message format called JSON-RPC.
+
+14
+00:00:55,883 --> 00:01:00,296
+The connection can use local process
+pipes, called standard input and output,
+
+15
+00:01:00,545 --> 00:01:03,195
+or Streamable HTTP over a network.
+
+16
+00:01:04,058 --> 00:01:09,045
+That describes how the app reaches the MCP
+server, not where all the data must live.
+
+17
+00:01:09,908 --> 00:01:12,633
+A local server can still
+call a cloud service.
+
+18
+00:01:13,495 --> 00:01:16,833
+The useful idea is consistency
+across those connections.

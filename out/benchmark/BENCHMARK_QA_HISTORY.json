@@ -1,0 +1,42 @@
+{
+  "benchmarkSeries": "QuickFlow Engine 2.0 — Art Direction & Motion Benchmark",
+  "targetSceneReference": "Video #001 c05_01_hold (SHORT-LIVED CHECKOUT HOLDS, ~05:47)",
+  "stages": [
+    {
+      "stage": "Phase 1 — Three Style-Frame Concepts (A/B/C)",
+      "compositions": [
+        "Benchmark-ConceptA-Isometric3D",
+        "Benchmark-ConceptB-CinematicExplainer",
+        "Benchmark-ConceptC-ArchitectureViz"
+      ],
+      "verdict": "REJECTED_FOR_PRODUCTION",
+      "keyFindings": [
+        "Disconnected, dangling, or penetrating connectors across prototypes (e.g., mid-air COMMIT ON PAY / FAST HOLD lines)",
+        "Connectors attached to arbitrary decorative platforms instead of visible object boundaries",
+        "Payment card data shown flowing into Redis instead of a reservation hold token",
+        "Excessive badges and supporting text; 24px source text (~4.9px at 390px) insufficient for practical mobile readability",
+        "Unclear database transaction behavior without showing why long DB transactions stall or how short DB commits confirm"
+      ]
+    },
+    {
+      "stage": "Phase 2 — Unified Motion V2",
+      "composition": "Benchmark-UnifiedMotion-V2",
+      "durationFrames": 862,
+      "fps": 30,
+      "durationDecimalSec": 28.733,
+      "durationTimecodeSSFF": "00:28.22",
+      "verdict": "DIRECTION_APPROVED_REFINEMENT_REQUIRED",
+      "resolvedFromPhase1": [
+        "Boundary-attached connectors with zero label crossings",
+        "Reservation hold token (#8F2A) replacing payment card flow into Redis",
+        "Explicit 5-min row lock stall demonstration (Beat 2) and short DB commit (Beat 6)"
+      ],
+      "remainingFindings": [
+        "A: Mobile readability must be solved through composition, progressive disclosure, and FocusCamera framing—not merely font-size bumps",
+        "B: Inconsistent payoff state at ~25.18s — Redis hold remained active amber with 10:00 TTL and active #8F2A token even after DB commit succeeded",
+        "C: Reconcile 28.73s decimal duration vs 00:28.22 (28s + 22f) Studio timecode",
+        "D: Persist A/B/C and V2 review evidence in existing benchmark QA structure"
+      ]
+    }
+  ]
+}

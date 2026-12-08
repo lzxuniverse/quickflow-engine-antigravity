@@ -1,0 +1,77 @@
+{
+  "compositionId": "Benchmark-UnifiedMotion-V3",
+  "url": "http://localhost:3000/Benchmark-UnifiedMotion-V3",
+  "timestamp": "2026-12-07T01:56:40.021Z",
+  "phaseA": {
+    "label": "Phase A: Chromium Headless",
+    "durationInFrames": 862,
+    "fps": 30,
+    "durationDecimalSec": 28.733,
+    "durationTimecodeSSFF": "00:28.22",
+    "fontLoaded": true,
+    "frameChecks": [
+      {
+        "target": 45,
+        "actual": 45
+      },
+      {
+        "target": 280,
+        "actual": 280
+      },
+      {
+        "target": 454,
+        "actual": 454
+      },
+      {
+        "target": 500,
+        "actual": 500
+      },
+      {
+        "target": 610,
+        "actual": 610
+      },
+      {
+        "target": 755,
+        "actual": 755
+      }
+    ],
+    "playbackAdvancedFrom600To": 624,
+    "errors": []
+  },
+  "phaseB": {
+    "label": "Phase B: Google Chrome Headed",
+    "durationInFrames": 862,
+    "fps": 30,
+    "durationDecimalSec": 28.733,
+    "durationTimecodeSSFF": "00:28.22",
+    "fontLoaded": true,
+    "frameChecks": [
+      {
+        "target": 45,
+        "actual": 45
+      },
+      {
+        "target": 280,
+        "actual": 280
+      },
+      {
+        "target": 454,
+        "actual": 454
+      },
+      {
+        "target": 500,
+        "actual": 500
+      },
+      {
+        "target": 610,
+        "actual": 610
+      },
+      {
+        "target": 755,
+        "actual": 755
+      }
+    ],
+    "playbackAdvancedFrom600To": 624,
+    "errors": []
+  }
+}
