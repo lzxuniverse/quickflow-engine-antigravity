@@ -67,7 +67,41 @@ function resolveTool(relPath, fallbackName) {
   return exists(full).then((ok) => (ok ? full : fallbackName));
 }
 
-async function validateExport(mp4Path, manifest) {
+const FREEZE_PAD_SEC = 5;
+
+async function applyFreezePadding(mp4Path, crf = 18, padSec = FREEZE_PAD_SEC) {
+  if (padSec <= 0) return;
+  const ffmpeg = await resolveTool('.tools/ffmpeg/ffmpeg.exe', 'ffmpeg');
+  const tmpPath = mp4Path.replace(/\.mp4$/i, '.padded.mp4');
+  const padMs = padSec * 1000;
+  console.log(`[render] Adding ${padSec}s silent freeze-frame head & tail for DaVinci Resolve transitions...`);
+  const res = spawnSync(
+    ffmpeg,
+    [
+      '-y',
+      '-i', mp4Path,
+      '-vf', `tpad=start_duration=${padSec}:start_mode=clone:stop_duration=${padSec}:stop_mode=clone`,
+      '-af', `adelay=${padMs}|${padMs},apad=pad_dur=${padSec}`,
+      '-c:v', 'libx264',
+      '-crf', String(crf),
+      '-preset', 'fast',
+      '-pix_fmt', 'yuv420p',
+      '-c:a', 'aac',
+      '-b:a', '192k',
+      '-movflags', '+faststart',
+      tmpPath,
+    ],
+    { encoding: 'utf8', windowsHide: true, timeout: 300000 }
+  );
+  if (res.status !== 0) {
+    throw new Error(`FFmpeg freeze padding failed: ${(res.stderr || '').slice(-400)}`);
+  }
+  await rm(mp4Path, { force: true });
+  const { rename } = await import('node:fs/promises');
+  await rename(tmpPath, mp4Path);
+}
+
+async function validateExport(mp4Path, manifest, padSec = FREEZE_PAD_SEC) {
   const ffprobe = await resolveTool('.tools/ffmpeg/ffprobe.exe', 'ffprobe');
   const ffmpeg = await resolveTool('.tools/ffmpeg/ffmpeg.exe', 'ffmpeg');
 
@@ -83,7 +117,7 @@ async function validateExport(mp4Path, manifest) {
   const vStream = (info.streams || []).find((s) => s.codec_type === 'video');
   const aStream = (info.streams || []).find((s) => s.codec_type === 'audio');
   const durationSec = Number(info.format?.duration || 0);
-  const expectedDur = manifest.totalDurationSec;
+  const expectedDur = manifest.totalDurationSec + padSec * 2;
 
   const issues = [];
   if (!vStream || vStream.codec_name !== 'h264') issues.push(`Expected H.264 video, got ${vStream?.codec_name}`);
@@ -270,6 +304,8 @@ async function main() {
         console.error(`[render] FAILED: Remotion render exited with code ${exitCode}`);
         process.exit(exitCode || 1);
       }
+
+      await applyFreezePadding(mp4Path, opts.crf, FREEZE_PAD_SEC);
     } else if (!(await exists(mp4Path))) {
       console.error(`[render] ERROR: --validate-only specified but ${mp4Path} does not exist.`);
       process.exit(1);
