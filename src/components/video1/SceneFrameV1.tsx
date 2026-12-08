@@ -107,14 +107,45 @@ export const SceneFrameV1: React.FC<SceneFrameV1Props> = ({
     return { clip, idx, boundaryFrame, start, dur };
   });
 
-  const hudLockOpacity = interpolate(activeClipLocalFrame, [0, 3, 12], [0, 0.72, 0], {
+  const hudLockOpacity = interpolate(activeClipLocalFrame, [0, 6, 28], [0, 0.65, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const hudLockInset = interpolate(activeClipLocalFrame, [0, 6], [22, 0], {
+  const hudLockInset = interpolate(activeClipLocalFrame, [0, 14], [26, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
+
+  // Gentle, unhurried stage dissolve at clip/chapter boundaries (~0.6s outro + ~0.73s intro)
+  // Frame 0 of the video (p01_task @ 0) stays 100% opaque for crisp thumbnail/opening frame.
+  const isVeryFirstFrameWindow = activeClip?.id === 'p01_task';
+  const stageInFade = isVeryFirstFrameWindow
+    ? 1
+    : interpolate(activeClipLocalFrame, [0, 22], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+        easing: Easing.bezier(0, 0, 0.2, 1),
+      });
+  const stageOutFade = activeClip
+    ? interpolate(
+        activeClipLocalFrame,
+        [Math.max(0, activeClip.durationFrames - 18), activeClip.durationFrames - 1],
+        [1, 0],
+        {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+          easing: Easing.bezier(0.4, 0, 1, 1),
+        }
+      )
+    : 1;
+  const stageTransitionOpacity = Math.min(stageInFade, stageOutFade);
+  const stageEnterOffsetY = isVeryFirstFrameWindow
+    ? 0
+    : interpolate(activeClipLocalFrame, [0, 22], [10, 0], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+        easing: Easing.bezier(0, 0, 0.2, 1),
+      });
 
   return (
     <div
@@ -231,6 +262,7 @@ export const SceneFrameV1: React.FC<SceneFrameV1Props> = ({
           alignItems: 'center',
           justifyContent: 'center',
           gap: 10,
+          opacity: stageTransitionOpacity,
           zIndex: 20,
         }}
       >
@@ -247,6 +279,8 @@ export const SceneFrameV1: React.FC<SceneFrameV1Props> = ({
           width: TOKENS.zones.stage.width,
           height: TOKENS.zones.stage.height,
           overflow: 'visible',
+          opacity: stageTransitionOpacity,
+          transform: `translateY(${stageEnterOffsetY.toFixed(2)}px)`,
           zIndex: 10,
         }}
       >
@@ -311,6 +345,7 @@ export const SceneFrameV1: React.FC<SceneFrameV1Props> = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
+            opacity: stageTransitionOpacity,
             zIndex: 25,
           }}
         >

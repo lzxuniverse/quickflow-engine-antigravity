@@ -440,16 +440,19 @@ export const SmartConnector: React.FC<SmartConnectorProps> = ({
       });
       if (hitLine) return false;
       if (showMismatchX) {
-        const xBox: Rect = { x: initSample.x - 19, y: initSample.y - 19, width: 38, height: 38 };
-        if (rectsOverlap(box, xBox, 3)) return false;
+        const dxM = initSample.x - cx;
+        const dyM = initSample.y - cy;
+        const lxM = dxM * ca + dyM * sa;
+        const lyM = -dxM * sa + dyM * ca;
+        if (Math.abs(lxM) < badgeW / 2 + 24 && Math.abs(lyM) < badgeH / 2 + 25) return false;
       }
       return !obstacles.some((ob) => rectsOverlap(box, ob, 8));
     };
     const pref = labelOffsetY >= 0 ? 1 : -1;
-    const ts = [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74];
-    outer: for (const side of [pref, -pref]) {
-      for (let mag = 28; mag <= 94; mag += 6) {
-        for (const t of ts) {
+    const ts = [0.5, 0.42, 0.58, 0.34, 0.66];
+    outer: for (const t of ts) {
+      for (const side of [pref, -pref]) {
+        for (let mag = 28; mag <= 68; mag += 6) {
           const p = samplePolyline(pts, t);
           const a = normalizeAngleRad(p.angle);
           const nearVertical = Math.abs(Math.cos(p.angle)) < 0.35;
@@ -594,7 +597,12 @@ export const SmartConnector: React.FC<SmartConnectorProps> = ({
 
       {/* Mismatch X marker (offset cleanly from label pill so they never collide) */}
       {showMismatchX && isReady && (
-        <g transform={`translate(${mismatchPos.x}, ${mismatchPos.y})`}>
+        <g
+          data-qa-mismatch-x="true"
+          data-qa-x-cx={mismatchPos.x.toFixed(1)}
+          data-qa-x-cy={mismatchPos.y.toFixed(1)}
+          transform={`translate(${mismatchPos.x}, ${mismatchPos.y})`}
+        >
           <circle r={18} fill="#351722" stroke={TOKENS.danger} strokeWidth={2.5} />
           <path d="M -7 -7 L 7 7 M 7 -7 L -7 7" stroke={TOKENS.danger} strokeWidth={3} strokeLinecap="round" />
         </g>
@@ -604,6 +612,11 @@ export const SmartConnector: React.FC<SmartConnectorProps> = ({
       {label && isReady && (
         <g
           data-qa-badge="true"
+          data-qa-badge-cx={labelCenter.x.toFixed(1)}
+          data-qa-badge-cy={labelCenter.y.toFixed(1)}
+          data-qa-badge-w={badgeW}
+          data-qa-badge-h={badgeH}
+          data-qa-badge-deg={labelAngleDeg.toFixed(2)}
           transform={`translate(${labelCenter.x}, ${labelCenter.y}) rotate(${labelAngleDeg.toFixed(2)})`}
         >
           <rect

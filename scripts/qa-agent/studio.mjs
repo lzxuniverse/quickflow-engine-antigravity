@@ -177,11 +177,16 @@ export async function geometry(page){
       const isRevealed=conn.getAttribute('data-qa-revealed')==='true';
       if(hasPkt&&rev<0.95)connectorIssues.push({type:'premature_packet',id:cid,reveal:rev});
       if(isRevealed&&rev<0.95)connectorIssues.push({type:'premature_arrowhead',id:cid,reveal:rev});
-      const circles=[...conn.querySelectorAll('circle')];
+      const xG=conn.querySelector('g[data-qa-mismatch-x="true"]');
       const badgeG=conn.querySelector('g[data-qa-badge="true"]');
-      if(circles.length&&badgeG){
-        const xCircle=circles.find(c=>c.getAttribute('r')==='18');
-        if(xCircle&&boxOverlap(rect(xCircle.getBoundingClientRect()),rect(badgeG.getBoundingClientRect()),1)){
+      if(xG&&badgeG){
+        const bx=Number(badgeG.getAttribute('data-qa-badge-cx')),by=Number(badgeG.getAttribute('data-qa-badge-cy'));
+        const bw=Number(badgeG.getAttribute('data-qa-badge-w')),bh=Number(badgeG.getAttribute('data-qa-badge-h'));
+        const br=(Number(badgeG.getAttribute('data-qa-badge-deg'))*Math.PI)/180;
+        const xx=Number(xG.getAttribute('data-qa-x-cx')),xy=Number(xG.getAttribute('data-qa-x-cy'));
+        const dx=xx-bx,dy=xy-by,ca=Math.cos(br),sa=Math.sin(br);
+        const lx=dx*ca+dy*sa,ly=-dx*sa+dy*ca;
+        if(Math.abs(lx)<bw/2+19&&Math.abs(ly)<bh/2+19){
           connectorIssues.push({type:'mismatch_x_overlaps_badge',id:cid});
         }
       }
