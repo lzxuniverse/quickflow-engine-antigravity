@@ -182,7 +182,7 @@ async function main() {
   }
   const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
   const compositionId = opts.composition || (Number(opts.video) === 42 ? 'Video42-FullMaster' : `video-${opts.video}`);
-  const mp4Path = path.join(ROOT, 'out', `Video${opts.video}-FullMaster.mp4`);
+  const mp4Path = path.join(ROOT, 'out', `video-${opts.video}.mp4`);
   const renderDir = path.join(ROOT, 'out', 'render');
   await mkdir(renderDir, { recursive: true });
 
