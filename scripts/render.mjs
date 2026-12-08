@@ -235,9 +235,10 @@ async function main() {
       console.log(`[render] Starting standalone render: ${compositionId} -> ${path.relative(ROOT, mp4Path)}`);
       await writeFile(statusPath, JSON.stringify({ phase: 'rendering', episode: opts.video, composition: compositionId, progressPct: 0, updatedAt: new Date().toISOString() }, null, 2));
 
-      const renderArgs = ['remotion', 'render', 'src/index.ts', compositionId, path.relative(ROOT, mp4Path), '--codec=h264', `--crf=${opts.crf}`, '--audio-codec=aac'];
+      const remotionCli = path.join(ROOT, 'node_modules', '@remotion', 'cli', 'remotion-cli.js');
+      const renderArgs = [remotionCli, 'render', 'src/index.ts', compositionId, path.relative(ROOT, mp4Path), '--codec=h264', `--crf=${opts.crf}`, '--audio-codec=aac'];
       const exitCode = await new Promise((resolve, reject) => {
-        const child = spawn('npx.cmd', renderArgs, { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+        const child = spawn(process.execPath, renderArgs, { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
         let lastWrite = 0;
         const handleChunk = (chunk, stream) => {
           stream.write(chunk);
