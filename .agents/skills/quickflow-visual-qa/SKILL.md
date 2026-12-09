@@ -56,3 +56,19 @@ Distinguish **mandatory failures** (must fix before delivery) from subjective ae
 17. Exact **`16:9` aspect ratio**.
 18. High-resolution output (**`3840 × 2160` preferred**, minimum `1280 × 720`).
 19. YouTube upload compatibility (**`<= 2 MB`** file size, `.png` or `.jpg`).
+
+---
+
+## 5. Opening Hook Quality Gate (`00:00–00:15`)
+
+Inspect `out/qa/video<N>/opening-hook-sheet.png` (captured automatically by `npm run qa` at `00:00.000, 00:00.500, 00:01.000, 00:02.000, 00:03.000, 00:05.000, 00:10.000, 00:15.000`) **plus continuous opening playback** in Studio:
+
+- **Automated Checks (Objective):**
+  - `clip[0].leadInSec === 0` (`startFrame === 0`) for `video >= 2` and measured WAV leading silence `<= 80ms` (`qa_validate.py`).
+  - Non-empty Frame 0 visual objects & headline (`qa.mjs`).
+  - Correct SRT start time and zero un-trimmed leading dead air.
+- **Editorial & Visual Checks (Subjective — must inspect pixels & playback):**
+  - Immediate visual context & recognizable visual anchor at Frame 0 (no black/empty frame, no static thumbnail insert, no generic greeting).
+  - Thumbnail-to-video & title-to-video promise consistency within `00:00–00:03`.
+  - Sound-off autoplay comprehension across `00:00–00:05`.
+  - Clear 3-beat narrative progression (Context & Tension → Consequence & Curiosity → Solution Promise) by `00:15.000`, no clipped first phoneme, and clean transition into Chapter 01.

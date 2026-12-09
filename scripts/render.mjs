@@ -8,6 +8,7 @@ function parseArgs(argv) {
     video: null,
     composition: null,
     crf: 18,
+    freezePadSec: 0,
     allowUnverified: false,
     validateOnly: false,
   };
@@ -17,6 +18,8 @@ function parseArgs(argv) {
     else if (arg.startsWith('--video=')) opts.video = Number(arg.split('=')[1]);
     else if (arg === '--composition' && argv[i + 1]) opts.composition = argv[++i];
     else if (arg === '--crf' && argv[i + 1]) opts.crf = Number(argv[++i]) || 18;
+    else if (arg === '--freeze-pad' && argv[i + 1]) opts.freezePadSec = Math.max(0, Number(argv[++i]) || 0);
+    else if (arg.startsWith('--freeze-pad=')) opts.freezePadSec = Math.max(0, Number(arg.split('=')[1]) || 0);
     else if (arg === '--allow-unverified') opts.allowUnverified = true;
     else if (arg === '--validate-only') opts.validateOnly = true;
     else if (/^\d+$/.test(arg) && opts.video === null) opts.video = Number(arg);
@@ -67,9 +70,9 @@ function resolveTool(relPath, fallbackName) {
   return exists(full).then((ok) => (ok ? full : fallbackName));
 }
 
-const FREEZE_PAD_SEC = 5;
+const DEFAULT_FREEZE_PAD_SEC = 0;
 
-async function applyFreezePadding(mp4Path, crf = 18, padSec = FREEZE_PAD_SEC) {
+async function applyFreezePadding(mp4Path, crf = 18, padSec = DEFAULT_FREEZE_PAD_SEC) {
   if (padSec <= 0) return;
   const ffmpeg = await resolveTool('.tools/ffmpeg/ffmpeg.exe', 'ffmpeg');
   const tmpPath = mp4Path.replace(/\.mp4$/i, '.padded.mp4');
@@ -101,7 +104,7 @@ async function applyFreezePadding(mp4Path, crf = 18, padSec = FREEZE_PAD_SEC) {
   await rename(tmpPath, mp4Path);
 }
 
-async function validateExport(mp4Path, manifest, padSec = FREEZE_PAD_SEC) {
+async function validateExport(mp4Path, manifest, padSec = DEFAULT_FREEZE_PAD_SEC) {
   const ffprobe = await resolveTool('.tools/ffmpeg/ffprobe.exe', 'ffprobe');
   const ffmpeg = await resolveTool('.tools/ffmpeg/ffmpeg.exe', 'ffmpeg');
 
@@ -346,7 +349,9 @@ async function main() {
         process.exit(exitCode || 1);
       }
 
-      await applyFreezePadding(mp4Path, opts.crf, FREEZE_PAD_SEC);
+      if (opts.freezePadSec > 0) {
+        await applyFreezePadding(mp4Path, opts.crf, opts.freezePadSec);
+      }
     } else if (!(await exists(mp4Path))) {
       console.error(`[render] ERROR: --validate-only specified but ${mp4Path} does not exist.`);
       process.exit(1);
@@ -354,7 +359,7 @@ async function main() {
 
     // 4. FFmpeg / FFprobe export validation
     await writeFile(statusPath, JSON.stringify({ phase: 'validating', episode: opts.video, updatedAt: new Date().toISOString() }, null, 2));
-    const exportValidation = await validateExport(mp4Path, manifest);
+    const exportValidation = await validateExport(mp4Path, manifest, opts.freezePadSec);
 
     // 5. YouTube package assembly & verification
     const youtubePackage = await assembleAndVerifyPackage(opts.video);

@@ -13,7 +13,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(r"E:\Media\remotion-quickflow")
+ROOT = Path(__file__).resolve().parents[1]
 TOOLS_FFMPEG = ROOT / ".tools" / "ffmpeg" / "ffmpeg.exe"
 TOOLS_FFPROBE = ROOT / ".tools" / "ffmpeg" / "ffprobe.exe"
 
@@ -76,11 +76,33 @@ def inspect_audio(target: Path, silence_noise: str = "-45dB", silence_min_s: flo
     }
 
 
+def trim_leading_silence(target: Path, output: Path | None = None, noise_db: str = "-45dB", safety_preroll_s: float = 0.025) -> dict:
+    """Detect and trim unintended leading silence without clipping the first phoneme."""
+    ffmpeg = resolve_bin(TOOLS_FFMPEG, "ffmpeg")
+    det = subprocess.run(
+        [ffmpeg, "-hide_banner", "-nostats", "-i", str(target), "-af", f"silencedetect=noise={noise_db}:d=0.04", "-f", "null", "-"],
+        capture_output=True, text=True, check=True,
+    )
+    end_m = re.search(r"silence_start:\s*0(?:\.0+)?[\s\S]*?silence_end:\s*([\d.]+)", det.stderr)
+    leading_s = float(end_m.group(1)) if end_m else 0.0
+    trim_s = max(0.0, leading_s - safety_preroll_s)
+    out_path = output or target
+    if trim_s > 0.03:
+        tmp_path = out_path.with_suffix(".trimmed.wav")
+        subprocess.run(
+            [ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-ss", f"{trim_s:.4f}", "-i", str(target), "-ar", "48000", "-ac", "2", str(tmp_path)],
+            check=True,
+        )
+        tmp_path.replace(out_path)
+    return {"leadingSilenceBeforeSec": round(leading_s, 4), "trimmedSec": round(trim_s, 4), "output": str(out_path)}
+
+
 def main():
     parser = argparse.ArgumentParser(description="QuickFlow Project-Local Audio QA Inspector")
     parser.add_argument("audio_path", help="Path to audio file (e.g., public/video42/audio/p01_task.wav)")
     parser.add_argument("--silence-noise", default="-45dB")
     parser.add_argument("--silence-min", type=float, default=0.4)
+    parser.add_argument("--trim-leading", action="store_true", help="Trim unintended leading silence (keeps 25ms safety pre-roll)")
     args = parser.parse_args()
 
     target = Path(args.audio_path)
@@ -90,7 +112,10 @@ def main():
         print(f"ERROR: File not found: {target}", file=sys.stderr)
         sys.exit(1)
 
-    report = inspect_audio(target, args.silence_noise, args.silence_min)
+    if args.trim_leading:
+        report = trim_leading_silence(target, noise_db=args.silence_noise)
+    else:
+        report = inspect_audio(target, args.silence_noise, args.silence_min)
     print(json.dumps(report, indent=2))
 
 

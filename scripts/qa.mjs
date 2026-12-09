@@ -117,9 +117,11 @@ function selectRepresentativeFrames(manifest, opts) {
     add(mid, clip.id, 'scene-representative');
   }
   if (!opts.scenes) {
-    // Include Frame 0 if not already covered, plus EndScreen midpoint
-    if (manifest.clips[0]?.startFrame === 0 && !seen.has(0)) {
-      add(0, manifest.clips[0].id, 'frame-0');
+    // Capture Opening Hook Protocol checkpoints (00:00.000..00:15.000) + EndScreen midpoint
+    for (const sec of [0, 0.5, 1, 2, 3, 5, 10, 15]) {
+      const f = Math.round(sec * (manifest.fps || 30));
+      const clipAtF = manifest.clips.find((c) => f >= c.startFrame && f < c.endFrame);
+      if (clipAtF) add(f, clipAtF.id, 'opening-hook');
     }
     add(manifest.narrationEndFrame + Math.floor((manifest.endScreenFrames || 270) / 2), 'EndScreen', 'endscreen');
   }
@@ -129,6 +131,15 @@ function selectRepresentativeFrames(manifest, opts) {
 function evaluateFrameGeometry(measured, frameInfo, fps) {
   const issues = [];
   const warnings = [];
+  if (frameInfo.frame === 0 && (!measured.objects?.length && !measured.texts?.length)) {
+    issues.push({
+      type: 'empty_opening_frame',
+      clipId: frameInfo.clipId,
+      frame: 0,
+      timestampSec: 0,
+      detail: 'Frame 0 has no visible objects or headline (violates Opening Hook Zero Dead Air)',
+    });
+  }
   if (measured.missingImages?.length) {
     issues.push({
       type: 'missing_image',
@@ -560,6 +571,31 @@ async function runBrowserPass(browserKind, manifest, compositionId, videoNum, ou
     const motionCheck = motionChecks[0] || { status: 'NOT_CHECKED' };
 
     const contactSheets = await buildContactSheets(page, outDir, capturedFrames, manifest.fps);
+    const openingFrames = capturedFrames.filter((f) => f.reason === 'opening-hook');
+    let openingHookSheet = null;
+    if (openingFrames.length > 0) {
+      const ohHtml = path.join(outDir, 'opening-hook-sheet.html');
+      const tiles = openingFrames
+        .map(
+          (f) => `<div class="tile ${f.hasIssue ? 'fail' : ''}"><div class="meta">${f.clipId} | f${f.frame} (${(f.frame / manifest.fps).toFixed(2)}s)${f.hasIssue ? ' [FAIL]' : ''}</div><img src="frames/${f.filename}" /></div>`
+        )
+        .join('');
+      await writeFile(
+        ohHtml,
+        `<!doctype html><html><head><style>body{margin:0;padding:12px;background:#0f172a;color:#e2e8f0;font:14px/1.3 "Segoe UI",Arial,sans-serif}.grid{display:grid;grid-template-columns:repeat(4,460px);gap:10px}.tile{background:#1e293b;border:1px solid #334155;border-radius:6px;padding:6px}.tile.fail{border:2px solid #ef4444;background:#2a161b}.meta{margin-bottom:4px;font-weight:600}img{width:448px;height:252px;object-fit:cover;display:block;border-radius:4px}</style></head><body><div class="grid">${tiles}</div></body></html>`,
+        'utf8'
+      );
+      const ohPage = await page.context().newPage();
+      try {
+        await ohPage.setViewportSize({ width: 1900, height: 680 });
+        await ohPage.goto(pathToFileURL(ohHtml).href);
+        const ohPath = path.join(outDir, 'opening-hook-sheet.png');
+        await ohPage.screenshot({ path: ohPath, fullPage: true });
+        openingHookSheet = path.relative(ROOT, ohPath).replaceAll('\\', '/');
+      } finally {
+        await ohPage.close();
+      }
+    }
 
     return {
       browser: browserKind,
@@ -577,6 +613,7 @@ async function runBrowserPass(browserKind, manifest, compositionId, videoNum, ou
       geometryWarningsSample: geometryWarnings.slice(0, 8),
       motionCheck,
       motionChecks,
+      openingHookSheet,
       contactSheets,
     };
   } finally {

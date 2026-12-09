@@ -408,6 +408,39 @@ def validate_episode(video_num: int, skip_audio: bool = False, min_duration_sec:
     if any(e["domain"] == "audio" for e in errors) and audio_metrics["status"] == "PASS":
         audio_metrics["status"] = "FAIL"
 
+    # 5. Opening Hook Audio Onset Check (enforced for video >= 2; informational for historical video 1)
+    opening_hook = {"clip0Id": None, "leadInSec": None, "leadingSilenceSec": None, "status": "NOT_CHECKED"}
+    if clips:
+        c0 = clips[0]
+        c0_lead = float(c0.get("leadInSec", 0) or 0)
+        c0_wav = ROOT / "public" / c0["src"]
+        leading_s = None
+        if not skip_audio and c0_wav.exists():
+            try:
+                ffmpeg_bin = resolve_bin(TOOLS_FFMPEG, "ffmpeg")
+                det = subprocess.run(
+                    [ffmpeg_bin, "-hide_banner", "-nostats", "-i", str(c0_wav), "-af", "silencedetect=noise=-45dB:d=0.04", "-f", "null", "-"],
+                    capture_output=True, text=True, timeout=15,
+                )
+                end_m = re.search(r"silence_start:\s*0(?:\.0+)?[\s\S]*?silence_end:\s*([\d.]+)", det.stderr)
+                leading_s = round(float(end_m.group(1)), 4) if end_m else 0.0
+            except Exception:
+                leading_s = None
+        oh_ok = True
+        if video_num >= 2:
+            if c0_lead > 0.001:
+                oh_ok = False
+                errors.append({"domain": "audio", "clipId": c0["id"], "message": f"Opening Hook requires clip 0 leadInSec=0 (got {c0_lead}s)"})
+            if leading_s is not None and leading_s > 0.08:
+                oh_ok = False
+                errors.append({"domain": "audio", "clipId": c0["id"], "message": f"Opening Hook clip 0 has {leading_s:.3f}s unintended leading silence (> 0.080s)"})
+        opening_hook = {
+            "clip0Id": c0["id"],
+            "leadInSec": c0_lead,
+            "leadingSilenceSec": leading_s,
+            "status": "PASS" if oh_ok else "FAIL",
+        }
+
     overall = "FAIL" if errors else "PASS"
     return {
         "status": overall,
@@ -418,6 +451,7 @@ def validate_episode(video_num: int, skip_audio: bool = False, min_duration_sec:
         "totalDurationSec": manifest.get("totalDurationSec"),
         "tsMirrorMatch": ts_mirror_ok,
         "missingAssets": missing_assets,
+        "openingHook": opening_hook,
         "audio": audio_metrics,
         "subtitles": srt_result,
         "errors": errors,

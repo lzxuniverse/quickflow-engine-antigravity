@@ -37,3 +37,16 @@ description: >-
 - **Premature Outcomes:** Showing `BOOKED` or `LOCK RELEASED` before the write/commit cue occurs.
 - **Static Talking Diagrams:** Holding an unchanged wide shot `> 20–25s` while narration explains multiple steps.
 - **Floating Disconnected Packets:** Packets moving across empty space before their `SmartConnector` finishes drawing.
+
+---
+
+## 3. Opening Hook Choreography (`00:00–00:15`, Frame 0 Ready)
+
+- **Zero Dead Air from Frame 0:** Frame 0 MUST already contain a meaningful, composed visual anchor with controlled motion starting immediately—never a black screen, fade-in from empty canvas, static thumbnail insert, loading animation, or standalone logo/tagline/channel-name intro.
+- **Thumbnail-to-Video Visual Bridge (`00:00–00:03`):** Transform the approved thumbnail's core promise and visual metaphor into an original animated Remotion opening (without mechanically duplicating or pasting the static thumbnail image).
+- **Sound-Off Autoplay (`00:00–00:05`):** Ensure viewers immediately understand the situation even on muted YouTube inline autoplay through recognizable visual anchors, readable essential kinetic text, and clear focal motion.
+- **Three-Beat Opening Hook (`00:00–00:15`, adaptive beats):**
+  1. `00:00–00:05` **Context & Tension:** Immediate real-world/tech situation matching the thumbnail promise.
+  2. `00:05–00:10` **Consequence & Curiosity:** Unexpected behavior, hidden risk, trade-off, or system contradiction.
+  3. `00:10–00:15` **Solution Promise:** Central engineering principle/question the video will explain—transitioning smoothly into Chapter 01.
+- **Intentional Breathing Room (Main Content):** Reserve `0.8–1.2s` comprehension pauses (with subtle camera/state continuity) between major chapters or complex diagrams—never as artificial delay at Frame 0.
